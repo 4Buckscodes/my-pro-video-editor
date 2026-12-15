@@ -1,6 +1,6 @@
 {
   "fps": 30,
-  "count": 34,
+  "count": 35,
   "pieces": [
     {
       "id": "hook-title",
@@ -526,6 +526,27 @@
       "defaultProps": {
         "name": "Jafar Olawale",
         "role": "Real estate · Lagos"
+      }
+    },
+    {
+      "id": "pip-card",
+      "title": "PiP Talking Head",
+      "category": "Overlays",
+      "layout": "overlay",
+      "description": "Themed picture-in-picture frame for the talking head: an accent ring draws itself, the card pops in with a soft glow, optional name chip. Set placeholder:false for real renders: the interior stays transparent so the pipeline can place the face video in it (geometry from pipGeometry). Transparent.",
+      "durations": {
+        "short": 90,
+        "medium": 150,
+        "long": 240
+      },
+      "defaultBackground": "transparent",
+      "triggers": [],
+      "defaultProps": {
+        "shape": "circle",
+        "position": "top-right",
+        "size": 360,
+        "label": "Jafar",
+        "placeholder": true
       }
     },
     {

@@ -7,7 +7,7 @@ percentages, the talk's key term and the closing call to action, and (batch 2) t
 mixed figures, area stats, nearby landmarks and concepts like a ripple effect, and (batch 3) testimonials, client
 names, apps, spoken domains, code talk, "then … then" processes and high/low pairs.
 
-## The 34 pieces
+## The 35 pieces
 
 | id | category | layout | triggered by |
 |---|---|---|---|
@@ -27,6 +27,7 @@ names, apps, spoken domains, code talk, "then … then" processes and high/low p
 | `flywheel` | Cutaways | full | "ripple effect", "snowball", "flywheel", "compound effect", "vicious cycle" (concept ring if no stages) |
 | `tool-card` | Overlays | overlay, alpha | the first mention of a known tool (ChatGPT, Python, Excel…) |
 | `lower-third` | Overlays | overlay, alpha | "my name is…" / "I'm…" in the first 20 s |
+| `pip-card` | Overlays | overlay, alpha | placed by hand (`--add`): themed picture-in-picture frame for the talking head. `placeholder: false` for real renders; geometry via `pipGeometry()` in `src/catalog.ts` |
 | `callout` | Overlays | overlay, alpha | the most repeated content word (4+ times), first mention after 4 s |
 | `listing-card` | Real estate | full | property words (bedroom, duplex, sqm…) near a price |
 | `market-stats` | Real estate | full | an area name (Whisper spellings like "Abulayjeshah" included) with 2+ prices within 15 s |
@@ -54,7 +55,7 @@ names, captions, CTA). Polish them before rendering. Still to build: see "Roadma
 - ~~Batch 2~~ done 2026-12-10: line chart, KPI row, market stats, map callout, flywheel.
 - ~~Batch 3~~ done 2026-12-10: zoom burst + shape reveal transitions (mixed in at cuts), grid/texture plates,
   testimonial, clients strip, phone + browser mockups, code block, pipeline, 2x2 matrix.
-- Still open: the PiP talking-head card as a themed piece (today it is drawn by the skill's final.py with a gold ring).
+- ~~PiP talking-head card~~ done: `pip-card` (frame only; the face video is placed in the `pipGeometry()` rect by the pipeline).
 
 ## Shared system (`src/system`)
 

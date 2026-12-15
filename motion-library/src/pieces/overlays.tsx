@@ -1,6 +1,6 @@
 import React from "react";
 import { useCurrentFrame, useVideoConfig } from "remotion";
-import { lowerThird, toolCard, type LowerThirdProps, type ToolCardProps } from "../catalog.ts";
+import { lowerThird, pipCard, pipGeometry, toolCard, type LowerThirdProps, type PipCardProps, type ToolCardProps } from "../catalog.ts";
 import { definePiece, fitSize } from "../system/definePiece";
 import { EASE_IN_OUT, EASE_OUT, life, mix, prog } from "../system/motion";
 import { H, SAFE, SAFE_W } from "../system/safezone";
@@ -171,3 +171,65 @@ const LowerThirdScene: React.FC<LowerThirdProps> = ({ name, role }) => {
 };
 
 export const LowerThird = definePiece(lowerThird, LowerThirdScene);
+
+// ---------------------------------------------------------------- PiP talking-head frame
+
+const PipCardScene: React.FC<PipCardProps> = (props) => {
+  const t = useTheme();
+  const frame = useCurrentFrame();
+  const { durationInFrames: total } = useVideoConfig();
+  const { x, y, w, h, shape } = pipGeometry(props);
+  const pop = prog(frame, 0, 20, EASE_OUT);
+  const draw = prog(frame, 4, 28, EASE_OUT);
+  const out = 1 - prog(frame, total - 12, 12, EASE_IN_OUT);
+  const chip = prog(frame, 16, 18);
+  const stroke = 8;
+  const radius = shape === "circle" ? w / 2 : 44;
+  // Rect perimeter for the dash sweep (circle uses its circumference).
+  const perim = shape === "circle" ? Math.PI * (w - stroke) : 2 * (w - stroke + h - stroke) - (8 - 2 * Math.PI) * (radius - stroke / 2);
+
+  return (
+    <div
+      style={{
+        position: "absolute", left: x, top: y, width: w, height: h,
+        opacity: out * pop,
+        transform: `scale(${mix(0.86, 1, pop)})`,
+        transformOrigin: "center",
+        filter: `drop-shadow(0 0 ${28 * t.glow}px ${alpha(t.colors.accent, 0.45)})`,
+      }}
+    >
+      {props.placeholder && (
+        <div
+          style={{
+            position: "absolute", inset: stroke, borderRadius: Math.max(0, radius - stroke),
+            background: `linear-gradient(135deg, ${t.colors.bg2}, ${alpha(t.colors.accent, 0.5)})`, overflow: "hidden",
+          }}
+        >
+          <div style={{ position: "absolute", left: "50%", top: "24%", width: "38%", aspectRatio: "1", transform: "translateX(-50%)", borderRadius: "50%", background: alpha(t.colors.text, 0.35) }} />
+          <div style={{ position: "absolute", left: "50%", top: "62%", width: "78%", height: "70%", transform: "translateX(-50%)", borderRadius: "50% 50% 0 0", background: alpha(t.colors.text, 0.28) }} />
+        </div>
+      )}
+      <svg width={w} height={h} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
+        <rect
+          x={stroke / 2} y={stroke / 2} width={w - stroke} height={h - stroke} rx={radius - stroke / 2}
+          fill="none" stroke={t.colors.accent} strokeWidth={stroke} strokeLinecap="round"
+          strokeDasharray={perim} strokeDashoffset={perim * (1 - draw)}
+        />
+      </svg>
+      {props.label && (
+        <div
+          style={{
+            position: "absolute", left: "50%", top: h + 16, transform: `translate(-50%, ${(1 - chip) * 10}px)`, opacity: chip,
+            padding: "8px 22px", borderRadius: 999, whiteSpace: "nowrap",
+            background: alpha(t.colors.bg, 0.85), border: `1px solid ${alpha(t.colors.accent, 0.6)}`,
+            fontFamily: t.fonts.body, fontSize: 28, letterSpacing: 4, textTransform: "uppercase", color: t.colors.accent,
+          }}
+        >
+          {props.label}
+        </div>
+      )}
+    </div>
+  );
+};
+
+export const PipCard = definePiece(pipCard, PipCardScene);

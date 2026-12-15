@@ -126,6 +126,18 @@ export type ComparisonProps = {
 /** position: "top" (upper safe area), "middle", or an exact top y in px (set from the face map). */
 export type ToolCardProps = { name: string; tagline?: string; glyph?: string; position?: "top" | "middle" | number };
 export type LowerThirdProps = { name: string; role: string };
+export type PipPosition = "top-right" | "top-left" | "bottom-right" | "bottom-left";
+export type PipCardProps = {
+  /** "circle" or "rounded" (a 4:5 portrait card). */
+  shape?: "circle" | "rounded";
+  position?: PipPosition;
+  /** Width in px of the card (circle: diameter). */
+  size?: number;
+  /** Optional name chip under the card. */
+  label?: string;
+  /** Draw a silhouette placeholder in the hole (previews). The real render keeps the hole transparent. */
+  placeholder?: boolean;
+};
 export type ListingCardProps = {
   image?: string; // path under public/, e.g. "broll/16791339.jpg"
   price: string;
@@ -337,6 +349,33 @@ export const lowerThird: PieceMeta<LowerThirdProps> = {
   defaultProps: { name: "Jafar Olawale", role: "Real estate · Lagos" },
   beatCount: () => 1,
   cues: () => [{ at: 0, sound: "whoosh_air", gain: -8 }, { at: 12, sound: "glint", gain: -8 }],
+};
+
+/** Where the talking head goes (1080x1920 canvas). The pipeline crops/places the face video into this rect. */
+export function pipGeometry(p: PipCardProps = {}) {
+  const size = p.size ?? 360;
+  const shape = p.shape ?? "circle";
+  const w = size;
+  const h = shape === "circle" ? size : Math.round(size * 1.25);
+  const pos = p.position ?? "top-right";
+  const x = pos.endsWith("left") ? 90 : 1080 - 150 - w;
+  const y = pos.startsWith("top") ? 240 : 1920 - 480 - h - 60;
+  return { x, y, w, h, shape };
+}
+
+export const pipCard: PieceMeta<PipCardProps> = {
+  id: "pip-card",
+  title: "PiP Talking Head",
+  category: "Overlays",
+  layout: "overlay",
+  description:
+    "Themed picture-in-picture frame for the talking head: an accent ring draws itself, the card pops in with a soft glow, optional name chip. Set placeholder:false for real renders: the interior stays transparent so the pipeline can place the face video in it (geometry from pipGeometry). Transparent.",
+  durations: d(3, 5, 8),
+  defaultBackground: "transparent",
+  triggers: [],
+  defaultProps: { shape: "circle", position: "top-right", size: 360, label: "Jafar", placeholder: true },
+  beatCount: () => 0,
+  cues: () => [{ at: 0, sound: "whoosh_air", gain: -10 }],
 };
 
 export const listingCard: PieceMeta<ListingCardProps> = {
@@ -918,6 +957,7 @@ export const CATALOG = [
   flywheel,
   toolCard,
   lowerThird,
+  pipCard,
   callout,
   listingCard,
   marketStats,

@@ -2,7 +2,7 @@ import type React from "react";
 import { CATALOG, type PieceMeta } from "./catalog.ts";
 import { BarChart, StatCounter } from "./pieces/data";
 import { Comparison, StepsList } from "./pieces/cutaways";
-import { LowerThird, ToolCard } from "./pieces/overlays";
+import { LowerThird, PipCard, ToolCard } from "./pieces/overlays";
 import { ListingCard } from "./pieces/realestate";
 import { BigStatement, HookTitle } from "./pieces/text";
 import { Backdrop, LightSweep } from "./pieces/transitions";
@@ -29,6 +29,7 @@ export const COMPONENTS: Record<string, AnyPiece> = {
   comparison: Comparison,
   "tool-card": ToolCard,
   "lower-third": LowerThird,
+  "pip-card": PipCard,
   "listing-card": ListingCard,
   "light-sweep": LightSweep,
   backdrop: Backdrop,
