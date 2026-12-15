@@ -1,0 +1,34 @@
+{
+  "name": "motion-library",
+  "version": "0.1.0",
+  "description": "Cinematic, themeable 9:16 motion graphics library (Remotion)",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24"
+  },
+  "scripts": {
+    "studio": "remotion studio",
+    "typecheck": "tsc --noEmit",
+    "registry": "node scripts/export-registry.mjs",
+    "gallery": "node scripts/build-gallery.mjs",
+    "place": "node scripts/auto-place.mjs"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.548",
+    "@remotion/renderer": "4.0.548",
+    "@remotion/bundler": "4.0.548",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.548"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "@types/web": "0.0.166",
+    "typescript": "5.9.3"
+  },
+  "allowScripts": {
+    "esbuild": false
+  }
+}
