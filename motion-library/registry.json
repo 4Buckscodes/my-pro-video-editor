@@ -1,0 +1,1045 @@
+{
+  "fps": 30,
+  "count": 34,
+  "pieces": [
+    {
+      "id": "hook-title",
+      "title": "Hook Title",
+      "category": "Kinetic text",
+      "layout": "full",
+      "description": "Opening title for the first seconds. Lines rise out of a blur, a light band sweeps across the accent line, thin rules frame it.",
+      "durations": {
+        "short": 60,
+        "medium": 90,
+        "long": 120
+      },
+      "defaultBackground": "solid",
+      "triggers": [
+        {
+          "type": "hook",
+          "priority": 5,
+          "note": "Placed over the first 2–4 s, using the edit's strongest line."
+        }
+      ],
+      "defaultProps": {
+        "kicker": "LAGOS REAL ESTATE",
+        "lines": [
+          "I made ₦45M",
+          "from one",
+          "off-plan deal"
+        ],
+        "accentLine": 0
+      }
+    },
+    {
+      "id": "big-statement",
+      "title": "Big Statement",
+      "category": "Kinetic text",
+      "layout": "full",
+      "description": "Weighty word-by-word statement. Each word drops in from a soft blur on its beat; accent words land in the accent colour with a sub hit.",
+      "durations": {
+        "short": 60,
+        "medium": 90,
+        "long": 135
+      },
+      "defaultBackground": "solid",
+      "triggers": [
+        {
+          "type": "emphasis",
+          "priority": 3,
+          "note": "Strong claims: never, always, biggest, mistake, secret, nobody, truth."
+        }
+      ],
+      "defaultProps": {
+        "pre": "Most people",
+        "words": [
+          "never",
+          "check",
+          "the",
+          "C of O"
+        ],
+        "accent": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "big-words",
+      "title": "Big Words",
+      "category": "Kinetic text",
+      "layout": "overlay",
+      "description": "Editorial: up to 3 huge white words fill the frame over the footage, one per line with equal margins, each appearing exactly as it's said. No bounce, no colour per word. Transparent.",
+      "durations": {
+        "short": 45,
+        "medium": 75,
+        "long": 120
+      },
+      "defaultBackground": "transparent",
+      "triggers": [
+        {
+          "type": "emphasis",
+          "priority": 3,
+          "note": "Editorial style (--style editorial): the strong-statement detector uses big words instead of the big statement."
+        }
+      ],
+      "defaultProps": {
+        "words": [
+          "BET",
+          "ON",
+          "YOURSELF"
+        ],
+        "color": "#FFFFFF",
+        "dim": 0.35,
+        "layout": "fill"
+      }
+    },
+    {
+      "id": "quote-card",
+      "title": "Quote Card",
+      "category": "Kinetic text",
+      "layout": "full",
+      "description": "A big accent quote mark, then the quote revealing word by word with key words lit in the accent colour; the author and role arrive behind a drawn rule.",
+      "durations": {
+        "short": 90,
+        "medium": 135,
+        "long": 180
+      },
+      "defaultBackground": "solid",
+      "triggers": [
+        {
+          "type": "quote",
+          "priority": 4,
+          "note": "\"X said …\", \"as X says …\", \"according to X\": a named person and their words."
+        }
+      ],
+      "defaultProps": {
+        "quote": "Be fearful when others are greedy.",
+        "author": "Warren Buffett",
+        "role": "Investor",
+        "highlight": [
+          "fearful",
+          "greedy"
+        ]
+      }
+    },
+    {
+      "id": "stat-counter",
+      "title": "Stat Counter",
+      "category": "Data & charts",
+      "layout": "full",
+      "description": "One big figure counting up inside a drawing arc, with a label and an optional trend chip. Ticks while counting, sub hit when it lands.",
+      "durations": {
+        "short": 75,
+        "medium": 105,
+        "long": 150
+      },
+      "defaultBackground": "solid",
+      "triggers": [
+        {
+          "type": "number",
+          "priority": 4,
+          "note": "Any spoken money figure, percentage or multiple (₦45 million, 30%, 3x)."
+        }
+      ],
+      "defaultProps": {
+        "value": 45,
+        "prefix": "₦",
+        "suffix": "M",
+        "label": "PROFIT ON ONE UNIT",
+        "sublabel": "Bought off-plan in 2023",
+        "trend": "up"
+      }
+    },
+    {
+      "id": "percent-ring",
+      "title": "Percent Ring",
+      "category": "Data & charts",
+      "layout": "full",
+      "description": "A thick ring fills to the percentage while the number counts up, with a glowing head on the arc and a label underneath. Used instead of the stat counter for percentages.",
+      "durations": {
+        "short": 75,
+        "medium": 105,
+        "long": 150
+      },
+      "defaultBackground": "solid",
+      "triggers": [
+        {
+          "type": "percent",
+          "priority": 4,
+          "note": "Any spoken percentage up to 100% (\"99%\", \"thirty percent\")."
+        }
+      ],
+      "defaultProps": {
+        "value": 99,
+        "label": "OF HIS WEALTH",
+        "sublabel": "came after he turned 50"
+      }
+    },
+    {
+      "id": "bar-chart",
+      "title": "Bar Chart",
+      "category": "Data & charts",
+      "layout": "full",
+      "description": "Vertical bars rise in sequence with counting values; the highlighted bar glows in the accent colour. Up to 6 bars.",
+      "durations": {
+        "short": 105,
+        "medium": 150,
+        "long": 195
+      },
+      "defaultBackground": "solid",
+      "triggers": [
+        {
+          "type": "numbers",
+          "priority": 4,
+          "note": "2–6 figures spoken within ~8 s (prices by year, area vs area)."
+        }
+      ],
+      "defaultProps": {
+        "title": "PRICE PER SQM",
+        "unit": "₦",
+        "suffix": "K",
+        "bars": [
+          {
+            "label": "2021",
+            "value": 180
+          },
+          {
+            "label": "2022",
+            "value": 240
+          },
+          {
+            "label": "2023",
+            "value": 310
+          },
+          {
+            "label": "2024",
+            "value": 455,
+            "highlight": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "line-chart",
+      "title": "Line Chart",
+      "category": "Data & charts",
+      "layout": "full",
+      "description": "A glowing line draws through 3–8 points over a soft gradient area; each dot lands on its spoken word and the last value is called out.",
+      "durations": {
+        "short": 105,
+        "medium": 150,
+        "long": 210
+      },
+      "defaultBackground": "solid",
+      "triggers": [
+        {
+          "type": "trend",
+          "priority": 5,
+          "note": "3+ figures tied to years within ~10 s (prices by year, growth over time)."
+        }
+      ],
+      "defaultProps": {
+        "title": "PRICE PER SQM",
+        "unit": "₦",
+        "suffix": "K",
+        "points": [
+          {
+            "label": "2020",
+            "value": 150
+          },
+          {
+            "label": "2021",
+            "value": 180
+          },
+          {
+            "label": "2022",
+            "value": 240
+          },
+          {
+            "label": "2023",
+            "value": 310
+          },
+          {
+            "label": "2024",
+            "value": 455
+          }
+        ]
+      }
+    },
+    {
+      "id": "kpi-row",
+      "title": "KPI Row",
+      "category": "Data & charts",
+      "layout": "full",
+      "description": "2–4 glass tiles, each a big figure with a label, landing one by one on the spoken numbers; the highlighted tile glows.",
+      "durations": {
+        "short": 105,
+        "medium": 150,
+        "long": 195
+      },
+      "defaultBackground": "solid",
+      "triggers": [
+        {
+          "type": "kpis",
+          "priority": 4,
+          "note": "3+ figures of different kinds within ~10 s (price, rent, ROI, years)."
+        }
+      ],
+      "defaultProps": {
+        "title": "ONE STUDIO, THE NUMBERS",
+        "items": [
+          {
+            "label": "PRICE",
+            "value": "₦15M",
+            "sub": "fully furnished"
+          },
+          {
+            "label": "PER NIGHT",
+            "value": "₦70K"
+          },
+          {
+            "label": "PER YEAR",
+            "value": "₦24M",
+            "highlight": true
+          },
+          {
+            "label": "LEASE",
+            "value": "15 YRS"
+          }
+        ]
+      }
+    },
+    {
+      "id": "timeline",
+      "title": "Timeline",
+      "category": "Data & charts",
+      "layout": "full",
+      "description": "A vertical line draws down through 2–5 ages or years; each node lights on its spoken word and the highlighted one glows with a hit.",
+      "durations": {
+        "short": 105,
+        "medium": 150,
+        "long": 210
+      },
+      "defaultBackground": "solid",
+      "triggers": [
+        {
+          "type": "timeline",
+          "priority": 4,
+          "note": "2+ ages or years close together: \"at 25, 30, 35\", \"in 2019 … by 2024\", \"age of 11\"."
+        }
+      ],
+      "defaultProps": {
+        "title": "THE LONG GAME",
+        "points": [
+          {
+            "label": "11",
+            "caption": "First investment"
+          },
+          {
+            "label": "30",
+            "caption": "Still compounding"
+          },
+          {
+            "label": "50+",
+            "caption": "99% of the wealth",
+            "highlight": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "steps-list",
+      "title": "Steps List",
+      "category": "Cutaways",
+      "layout": "full",
+      "description": "Numbered steps revealed one per beat along a vertical light line that draws downward. 2–5 items.",
+      "durations": {
+        "short": 105,
+        "medium": 150,
+        "long": 210
+      },
+      "defaultBackground": "solid",
+      "triggers": [
+        {
+          "type": "list",
+          "priority": 4,
+          "note": "\"three things\", \"step one\", \"first … second …\" — each item on its spoken word."
+        }
+      ],
+      "defaultProps": {
+        "title": "BEFORE YOU BUY OFF-PLAN",
+        "items": [
+          "Verify the C of O",
+          "Check the developer's track record",
+          "Get the payment plan in writing"
+        ]
+      }
+    },
+    {
+      "id": "comparison",
+      "title": "Comparison",
+      "category": "Cutaways",
+      "layout": "full",
+      "description": "Two glass panels slide in from opposite sides, a VS seal lands between them, then the winning side lifts and glows.",
+      "durations": {
+        "short": 120,
+        "medium": 165,
+        "long": 225
+      },
+      "defaultBackground": "solid",
+      "triggers": [
+        {
+          "type": "comparison",
+          "priority": 4,
+          "note": "\"vs\", \"versus\", \"instead of\", \"compared to\", \"rather than\"."
+        }
+      ],
+      "defaultProps": {
+        "title": "WHERE YOUR ₦50M GOES",
+        "left": {
+          "label": "Rent",
+          "points": [
+            "₦0 equity",
+            "Rises yearly",
+            "Landlord's rules"
+          ]
+        },
+        "right": {
+          "label": "Off-plan",
+          "points": [
+            "You own it",
+            "+40% on handover",
+            "Pay in instalments"
+          ]
+        },
+        "winner": "right"
+      }
+    },
+    {
+      "id": "before-after",
+      "title": "Before / After",
+      "category": "Cutaways",
+      "layout": "full",
+      "description": "Two stacked panels: BEFORE settles in muted, an arrow draws down, then AFTER wipes in glowing while BEFORE dims. Values auto-fit.",
+      "durations": {
+        "short": 105,
+        "medium": 150,
+        "long": 195
+      },
+      "defaultBackground": "solid",
+      "triggers": [
+        {
+          "type": "before-after",
+          "priority": 4,
+          "note": "\"from X to Y\", \"used to … now\", \"before … after\"."
+        }
+      ],
+      "defaultProps": {
+        "title": "WHAT CHANGED",
+        "before": {
+          "label": "BEFORE",
+          "value": "₦10M",
+          "caption": "Off-plan price"
+        },
+        "after": {
+          "label": "AFTER",
+          "value": "₦17M",
+          "caption": "Fully furnished"
+        }
+      }
+    },
+    {
+      "id": "flywheel",
+      "title": "Flywheel",
+      "category": "Cutaways",
+      "layout": "full",
+      "description": "3–5 stages on a slowly turning ring with arrows between them and the core idea in the centre; each stage lights on its beat. With no stages it becomes a pulsing concept ring.",
+      "durations": {
+        "short": 105,
+        "medium": 150,
+        "long": 210
+      },
+      "defaultBackground": "solid",
+      "triggers": [
+        {
+          "type": "concept",
+          "priority": 2,
+          "note": "\"ripple effect\", \"snowball\", \"cycle\", \"loop\", \"flywheel\", \"compound effect\"."
+        }
+      ],
+      "defaultProps": {
+        "title": "HOW IT COMPOUNDS",
+        "center": "COMPOUNDING",
+        "steps": [
+          "Invest",
+          "Earn",
+          "Reinvest",
+          "Grow"
+        ]
+      }
+    },
+    {
+      "id": "tool-card",
+      "title": "Tool Card",
+      "category": "Overlays",
+      "layout": "overlay",
+      "description": "Glass card with a monogram tile that glides in when a tool or product is named. Transparent, sits in the upper safe area above the face.",
+      "durations": {
+        "short": 60,
+        "medium": 90,
+        "long": 120
+      },
+      "defaultBackground": "transparent",
+      "triggers": [
+        {
+          "type": "tool",
+          "priority": 3,
+          "note": "A known tool/product name (ChatGPT, Claude, Python, Excel, Notion, Canva…)."
+        }
+      ],
+      "defaultProps": {
+        "name": "Python",
+        "tagline": "Cleans 10,000 listings in seconds",
+        "glyph": "Py",
+        "position": "top"
+      }
+    },
+    {
+      "id": "lower-third",
+      "title": "Lower Third",
+      "category": "Overlays",
+      "layout": "overlay",
+      "description": "Name and role reveal behind a drawing accent line, sitting just above the caption zone. Transparent.",
+      "durations": {
+        "short": 75,
+        "medium": 105,
+        "long": 150
+      },
+      "defaultBackground": "transparent",
+      "triggers": [
+        {
+          "type": "intro",
+          "priority": 3,
+          "note": "\"my name is …\", \"I'm … and I …\" in the first ~15 s."
+        }
+      ],
+      "defaultProps": {
+        "name": "Jafar Olawale",
+        "role": "Real estate · Lagos"
+      }
+    },
+    {
+      "id": "callout",
+      "title": "Callout",
+      "category": "Overlays",
+      "layout": "overlay",
+      "description": "A key term in a dark pill with a hand-drawn accent underline (or circle) that draws itself, plus a small note. Transparent, sits in the free band away from the face.",
+      "durations": {
+        "short": 45,
+        "medium": 66,
+        "long": 90
+      },
+      "defaultBackground": "transparent",
+      "triggers": [
+        {
+          "type": "keyterm",
+          "priority": 2,
+          "note": "First strong mention of the talk's key term (a content word said 4+ times)."
+        }
+      ],
+      "defaultProps": {
+        "text": "COMPOUNDING",
+        "note": "the whole idea",
+        "position": "top",
+        "mark": "underline"
+      }
+    },
+    {
+      "id": "listing-card",
+      "title": "Listing Card",
+      "category": "Real estate",
+      "layout": "full",
+      "description": "Property photo with a slow push-in, then a glass info panel: price lands with a hit, spec chips reveal one by one, status tag glints.",
+      "durations": {
+        "short": 105,
+        "medium": 150,
+        "long": 210
+      },
+      "defaultBackground": "solid",
+      "triggers": [
+        {
+          "type": "realestate",
+          "priority": 4,
+          "note": "Property words (bedroom, duplex, sqm, terrace, land, apartment) near a price."
+        }
+      ],
+      "defaultProps": {
+        "image": "broll/16791339.jpg",
+        "price": "₦285,000,000",
+        "title": "4-Bed Contemporary Villa",
+        "location": "Lekki Phase 1, Lagos",
+        "specs": [
+          "4 Bed",
+          "5 Bath",
+          "450 sqm",
+          "Pool"
+        ],
+        "tag": "FOR SALE"
+      }
+    },
+    {
+      "id": "market-stats",
+      "title": "Market Stats",
+      "category": "Real estate",
+      "layout": "full",
+      "description": "An area card: photo header with a location pin and tag, then 2–4 stat rows that slide in with hairline dividers as each figure is said.",
+      "durations": {
+        "short": 105,
+        "medium": 150,
+        "long": 195
+      },
+      "defaultBackground": "solid",
+      "triggers": [
+        {
+          "type": "area-stats",
+          "priority": 4,
+          "note": "A Lagos/Abuja area name with 2+ figures within ~15 s."
+        }
+      ],
+      "defaultProps": {
+        "location": "Abule-Ijesha, Yaba",
+        "subtitle": "Lagos Mainland",
+        "image": "broll/38040969.jpg",
+        "tag": "HIGH DEMAND",
+        "stats": [
+          {
+            "label": "Studio, off-plan",
+            "value": "₦10M"
+          },
+          {
+            "label": "Shortlet per night",
+            "value": "₦70K"
+          },
+          {
+            "label": "Yearly potential",
+            "value": "₦24M"
+          }
+        ]
+      }
+    },
+    {
+      "id": "map-callout",
+      "title": "Map Callout",
+      "category": "Real estate",
+      "layout": "full",
+      "description": "A stylised street grid (not to scale): the main pin drops with a pulse, then dashed routes draw out to 1–3 landmarks with travel-time chips.",
+      "durations": {
+        "short": 105,
+        "medium": 150,
+        "long": 195
+      },
+      "defaultBackground": "solid",
+      "triggers": [
+        {
+          "type": "proximity",
+          "priority": 4,
+          "note": "A place plus \"close to / walk to / minutes from / access to\" a landmark."
+        }
+      ],
+      "defaultProps": {
+        "place": "Abule-Ijesha",
+        "area": "Yaba, Lagos",
+        "landmarks": [
+          {
+            "name": "UNILAG",
+            "time": "5 MIN"
+          },
+          {
+            "name": "Yabatech",
+            "time": "WALK"
+          },
+          {
+            "name": "The Island",
+            "time": "VIA 3RD MAINLAND"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end-card",
+      "title": "End Card",
+      "category": "Social proof & CTA",
+      "layout": "full",
+      "description": "Closing card: avatar (photo or monogram) with a glowing ring, name and role, then a pulsing call-to-action button with a light sweep and small action chips.",
+      "durations": {
+        "short": 75,
+        "medium": 105,
+        "long": 150
+      },
+      "defaultBackground": "solid",
+      "triggers": [
+        {
+          "type": "cta",
+          "priority": 5,
+          "note": "\"send me a DM\", \"follow\", \"link in bio\", or the sign-off in the last quarter of the talk."
+        }
+      ],
+      "defaultProps": {
+        "name": "Jafar Olawale",
+        "role": "Your Property Padi",
+        "cta": "DM ME \"PADI\"",
+        "sub": "Lagos property, explained simply",
+        "avatar": "",
+        "actions": [
+          "FOLLOW",
+          "SAVE",
+          "SHARE"
+        ]
+      }
+    },
+    {
+      "id": "testimonial",
+      "title": "Testimonial",
+      "category": "Social proof & CTA",
+      "layout": "full",
+      "description": "A glass review card: stars fill one by one, the quote reveals, then the reviewer (photo or monogram) with role and source.",
+      "durations": {
+        "short": 105,
+        "medium": 150,
+        "long": 195
+      },
+      "defaultBackground": "solid",
+      "triggers": [
+        {
+          "type": "testimonial",
+          "priority": 4,
+          "note": "\"a client told me / said …\", \"one of my tenants said …\"."
+        }
+      ],
+      "defaultProps": {
+        "quote": "I made my money back in under three years. Best decision I've made.",
+        "name": "Adaeze O.",
+        "role": "Shortlet investor, Yaba",
+        "rating": 5,
+        "source": "Client review",
+        "avatar": ""
+      }
+    },
+    {
+      "id": "clients-strip",
+      "title": "Clients Strip",
+      "category": "Social proof & CTA",
+      "layout": "overlay",
+      "description": "\"Worked with\" band: a small title and a slow drifting row of name chips in the free band above the face. Transparent; names are text, never fake logos.",
+      "durations": {
+        "short": 75,
+        "medium": 105,
+        "long": 150
+      },
+      "defaultBackground": "transparent",
+      "triggers": [
+        {
+          "type": "clients",
+          "priority": 3,
+          "note": "\"worked with / partnered with / featured on / as seen on\" followed by names."
+        }
+      ],
+      "defaultProps": {
+        "title": "WORKED WITH",
+        "names": [
+          "Hamlet",
+          "Lagos Shortlets",
+          "Yaba Estates",
+          "Mainland Homes",
+          "PadiSpace"
+        ],
+        "position": "top"
+      }
+    },
+    {
+      "id": "phone-mockup",
+      "title": "Phone Mockup",
+      "category": "Mockups",
+      "layout": "full",
+      "description": "A phone swings in from a 3D tilt and settles; its screen (any image under public/) scrolls slowly, with an optional tap ripple and caption.",
+      "durations": {
+        "short": 105,
+        "medium": 150,
+        "long": 210
+      },
+      "defaultBackground": "solid",
+      "triggers": [
+        {
+          "type": "app",
+          "priority": 3,
+          "note": "\"download / open / on the app\", an app or product name with \"app\"."
+        }
+      ],
+      "defaultProps": {
+        "screen": "",
+        "title": "HAMLET APP",
+        "caption": "List your shortlet in minutes",
+        "tap": {
+          "x": 0.5,
+          "y": 0.72
+        }
+      }
+    },
+    {
+      "id": "browser-mockup",
+      "title": "Browser Mockup",
+      "category": "Mockups",
+      "layout": "full",
+      "description": "A browser window rises in, the URL types into the address bar, then the page (any image under public/) loads and scrolls.",
+      "durations": {
+        "short": 105,
+        "medium": 150,
+        "long": 210
+      },
+      "defaultBackground": "solid",
+      "triggers": [
+        {
+          "type": "website",
+          "priority": 3,
+          "note": "\"website\", \"dot com\", \"link in bio\" with a brand or domain."
+        }
+      ],
+      "defaultProps": {
+        "url": "hamlet.ng",
+        "screen": "",
+        "title": ""
+      }
+    },
+    {
+      "id": "code-block",
+      "title": "Code Block",
+      "category": "Tech",
+      "layout": "full",
+      "description": "An editor/terminal window: lines type in with light syntax colouring and a blinking cursor, then an optional output line lands with a tick.",
+      "durations": {
+        "short": 105,
+        "medium": 150,
+        "long": 210
+      },
+      "defaultBackground": "solid",
+      "triggers": [
+        {
+          "type": "code",
+          "priority": 2,
+          "note": "\"script / code / query / terminal / function\" near a coding tool (Python, SQL, pandas…)."
+        }
+      ],
+      "defaultProps": {
+        "file": "clean_listings.py",
+        "lines": [
+          "import pandas as pd",
+          "df = pd.read_csv(\"listings.csv\")",
+          "df = df.dropna(subset=[\"price\"])",
+          "print(len(df), \"clean rows\")"
+        ],
+        "output": "10,000 clean rows"
+      }
+    },
+    {
+      "id": "pipeline",
+      "title": "Pipeline",
+      "category": "Tech",
+      "layout": "full",
+      "description": "3–5 stage nodes stacked top to bottom, linked by drawing arrows with data dots flowing through; each node lights on its spoken step.",
+      "durations": {
+        "short": 105,
+        "medium": 150,
+        "long": 210
+      },
+      "defaultBackground": "solid",
+      "triggers": [
+        {
+          "type": "process",
+          "priority": 3,
+          "note": "\"you X, then you Y, then Z\" chains (2+ \"then\" within ~15 s)."
+        }
+      ],
+      "defaultProps": {
+        "title": "THE DATA PIPELINE",
+        "steps": [
+          {
+            "label": "Collect",
+            "sub": "Scrape 10k listings"
+          },
+          {
+            "label": "Clean",
+            "sub": "Python + pandas"
+          },
+          {
+            "label": "Analyse",
+            "sub": "Price per sqm by area"
+          },
+          {
+            "label": "Decide",
+            "sub": "Where to buy"
+          }
+        ]
+      }
+    },
+    {
+      "id": "matrix-2x2",
+      "title": "2×2 Matrix",
+      "category": "Tech",
+      "layout": "full",
+      "description": "Two axes draw in, four quadrants fade up with labels, then a glowing dot lands in the highlighted quadrant.",
+      "durations": {
+        "short": 105,
+        "medium": 150,
+        "long": 195
+      },
+      "defaultBackground": "solid",
+      "triggers": [
+        {
+          "type": "matrix",
+          "priority": 3,
+          "note": "Two \"high/low X\" pairs close together (\"high risk … low return\")."
+        }
+      ],
+      "defaultProps": {
+        "title": "RISK VS RETURN",
+        "xAxis": [
+          "LOW RISK",
+          "HIGH RISK"
+        ],
+        "yAxis": [
+          "LOW RETURN",
+          "HIGH RETURN"
+        ],
+        "quadrants": [
+          "Shortlets",
+          "Crypto",
+          "Savings",
+          "Land banking"
+        ],
+        "highlight": 0
+      }
+    },
+    {
+      "id": "light-sweep",
+      "title": "Light Sweep",
+      "category": "Transitions",
+      "layout": "transition",
+      "description": "A soft band of warm light sweeps across the frame with a bloom flash at its centre. Put the cut on the middle frame. Transparent.",
+      "durations": {
+        "short": 15,
+        "medium": 21,
+        "long": 30
+      },
+      "defaultBackground": "transparent",
+      "triggers": [
+        {
+          "type": "block-change",
+          "priority": 2,
+          "note": "Every cut between restructured blocks; cut lands on the middle frame."
+        }
+      ],
+      "defaultProps": {
+        "direction": "right"
+      }
+    },
+    {
+      "id": "zoom-burst",
+      "title": "Zoom Burst",
+      "category": "Transitions",
+      "layout": "transition",
+      "description": "Light streaks rush outward from the centre with an expanding ring and a white flash on the middle frame, like punching through the cut. Transparent.",
+      "durations": {
+        "short": 15,
+        "medium": 21,
+        "long": 30
+      },
+      "defaultBackground": "transparent",
+      "triggers": [
+        {
+          "type": "block-change",
+          "priority": 2,
+          "note": "Rotates with the light sweep and shape reveal at block changes (--transitions mix)."
+        }
+      ],
+      "defaultProps": {
+        "streaks": 28
+      }
+    },
+    {
+      "id": "shape-reveal",
+      "title": "Shape Reveal",
+      "category": "Transitions",
+      "layout": "transition",
+      "description": "An accent circle (or diamond) swells to cover the frame on the middle frame, then a hole opens from the centre to reveal the next shot. Transparent.",
+      "durations": {
+        "short": 15,
+        "medium": 23,
+        "long": 30
+      },
+      "defaultBackground": "transparent",
+      "triggers": [
+        {
+          "type": "block-change",
+          "priority": 2,
+          "note": "Rotates with the light sweep and zoom burst at block changes (--transitions mix)."
+        }
+      ],
+      "defaultProps": {
+        "shape": "circle"
+      }
+    },
+    {
+      "id": "backdrop",
+      "title": "Cinematic Backdrop",
+      "category": "Backgrounds",
+      "layout": "full",
+      "description": "The shared background plate: deep gradient, two slow drifting accent glows, animated film grain and vignette. Every full-screen piece sits on it.",
+      "durations": {
+        "short": 90,
+        "medium": 150,
+        "long": 300
+      },
+      "defaultBackground": "solid",
+      "triggers": [],
+      "defaultProps": {
+        "headline": ""
+      }
+    },
+    {
+      "id": "grid-backdrop",
+      "title": "Grid Backdrop",
+      "category": "Backgrounds",
+      "layout": "full",
+      "description": "Tech plate: a perspective grid floor drifting toward the camera under the accent glows. Use on any full-screen piece with plate=\"grid\".",
+      "durations": {
+        "short": 90,
+        "medium": 150,
+        "long": 300
+      },
+      "defaultBackground": "solid",
+      "triggers": [],
+      "defaultProps": {
+        "headline": "",
+        "plate": "grid"
+      }
+    },
+    {
+      "id": "texture-backdrop",
+      "title": "Texture Backdrop",
+      "category": "Backgrounds",
+      "layout": "full",
+      "description": "Warmer plate: brushed diagonal bands, heavier grain and a soft top light. Use on any full-screen piece with plate=\"texture\".",
+      "durations": {
+        "short": 90,
+        "medium": 150,
+        "long": 300
+      },
+      "defaultBackground": "solid",
+      "triggers": [],
+      "defaultProps": {
+        "headline": "",
+        "plate": "texture"
+      }
+    }
+  ]
+}
