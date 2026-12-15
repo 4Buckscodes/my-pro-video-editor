@@ -1,0 +1,139 @@
+import React from "react";
+
+/**
+ * Every colour, font and texture a piece uses comes from here.
+ * Pieces never hard-code a colour: switch a client's brand by passing
+ * `theme="jafar"` or a partial override object as a prop.
+ */
+export type Theme = {
+  name: string;
+  colors: {
+    bg: string; // deepest background
+    bg2: string; // lifted background (gradients)
+    surface: string; // glass cards (use with alpha)
+    edge: string; // hairline borders
+    text: string;
+    muted: string;
+    accent: string; // primary highlight
+    accent2: string; // secondary highlight
+    positive: string;
+    negative: string;
+  };
+  fonts: {
+    display: string; // headlines, numbers
+    body: string; // labels, items
+    mono: string; // code, data labels
+    serif?: string; // premium accent: quotes, storytelling (falls back to display)
+  };
+  radius: number;
+  grain: number; // 0..1 film grain strength
+  vignette: number; // 0..1
+  glow: number; // 0..1 accent glow strength
+};
+
+export const THEMES = {
+  /** Default: near-black with warm champagne gold. */
+  noir: {
+    name: "Noir Gold",
+    colors: {
+      bg: "#06070B",
+      bg2: "#12141C",
+      surface: "rgba(255,255,255,0.06)",
+      edge: "rgba(255,255,255,0.14)",
+      text: "#F5F1E8",
+      muted: "rgba(245,241,232,0.58)",
+      accent: "#E3B865",
+      accent2: "#8FA8FF",
+      positive: "#5EE0A0",
+      negative: "#FF6B6B",
+    },
+    fonts: { display: "MBlack", body: "MXBold", mono: "Consolas, 'Cascadia Mono', monospace" },
+    radius: 28,
+    grain: 0.5,
+    vignette: 0.7,
+    glow: 0.8,
+  },
+  /** The existing studio brand: navy, gold, green. */
+  jafar: {
+    name: "Jafar Navy",
+    colors: {
+      bg: "#070D1A",
+      bg2: "#14233F",
+      surface: "rgba(120,160,255,0.08)",
+      edge: "rgba(255,180,0,0.35)",
+      text: "#FFFFFF",
+      muted: "rgba(255,255,255,0.62)",
+      accent: "#FFB400",
+      accent2: "#22D47B",
+      positive: "#22D47B",
+      negative: "#FF4D4D",
+    },
+    // Jafar's font system (2026-12-12): Space Grotesk = signature (headlines, hooks, titles), Manrope = supporting
+    // (captions, labels), Playfair Display = luxury accent (quotes, storytelling)
+    fonts: { display: "SGBold", body: "ManropeB", mono: "Consolas, 'Cascadia Mono', monospace", serif: "PFItalic" },
+    radius: 32,
+    grain: 0.35,
+    vignette: 0.6,
+    glow: 0.7,
+  },
+  /** Tech / AI / data: graphite with electric cyan and violet. */
+  electric: {
+    name: "Electric",
+    colors: {
+      bg: "#05060A",
+      bg2: "#0E1422",
+      surface: "rgba(120,220,255,0.06)",
+      edge: "rgba(120,220,255,0.22)",
+      text: "#EAF6FF",
+      muted: "rgba(234,246,255,0.55)",
+      accent: "#4FD8FF",
+      accent2: "#A47BFF",
+      positive: "#4FF0B0",
+      negative: "#FF5C7A",
+    },
+    fonts: { display: "MBlack", body: "MXBold", mono: "Consolas, 'Cascadia Mono', monospace" },
+    radius: 22,
+    grain: 0.45,
+    vignette: 0.75,
+    glow: 1,
+  },
+} satisfies Record<string, Theme>;
+
+export type ThemeName = keyof typeof THEMES;
+export type ThemeOverride = {
+  name?: string;
+  colors?: Partial<Theme["colors"]>;
+  fonts?: Partial<Theme["fonts"]>;
+  radius?: number;
+  grain?: number;
+  vignette?: number;
+  glow?: number;
+};
+export type ThemeProp = ThemeName | (ThemeOverride & { base?: ThemeName }) | undefined;
+
+/** A theme prop is a preset name, or an override object (optionally with `base` preset). */
+export const resolveTheme = (t: ThemeProp): Theme => {
+  if (!t) return THEMES.noir;
+  if (typeof t === "string") return (THEMES as Record<string, Theme>)[t] ?? THEMES.noir;
+  const base: Theme = THEMES[t.base ?? "noir"];
+  return {
+    ...base,
+    ...t,
+    name: t.name ?? `${base.name} (custom)`,
+    colors: { ...base.colors, ...t.colors },
+    fonts: { ...base.fonts, ...t.fonts },
+  } as Theme;
+};
+
+const Ctx = React.createContext<Theme>(THEMES.noir);
+export const ThemeProvider: React.FC<{ theme: Theme; children: React.ReactNode }> = ({ theme, children }) => (
+  <Ctx.Provider value={theme}>{children}</Ctx.Provider>
+);
+export const useTheme = () => React.useContext(Ctx);
+
+/** Hex/rgb colour with a new alpha. Accepts #RRGGBB only (theme colours meant for alpha use are hex). */
+export const alpha = (hex: string, a: number) => {
+  if (!hex.startsWith("#") || hex.length !== 7) return hex;
+  const n = parseInt(hex.slice(1), 16);
+  return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
+};
