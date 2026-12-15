@@ -20,7 +20,7 @@ import { CATALOG } from "../src/catalog.ts";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const STUDIO_CHROME =
   "C:/Users/PC/Documents/Video Studio/motion/node_modules/.remotion/chrome-headless-shell/158.0.8127.2-remotion-v3/win64/chrome-headless-shell-win64/chrome-headless-shell.exe";
-const browserExecutable = existsSync(STUDIO_CHROME) ? STUDIO_CHROME : null;
+const browserExecutable = process.env.BROWSER_EXECUTABLE || (existsSync(STUDIO_CHROME) ? STUDIO_CHROME : null);
 
 const args = process.argv.slice(2);
 const mode = args[0];
