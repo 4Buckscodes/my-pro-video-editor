@@ -1,0 +1,29 @@
+{
+  "name": "my-pro-video-editor",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts MainComposition out/video.mp4",
+    "render:still": "remotion still src/index.ts MainComposition out/frame.png",
+    "check": "tsc --noEmit",
+    "hyperframes": "hyperframes",
+    "skills:update": "hyperframes skills update",
+    "skills:check": "hyperframes skills check"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.550",
+    "@remotion/media-utils": "4.0.550",
+    "@remotion/transitions": "4.0.550",
+    "@remotion/zod-types": "4.0.550",
+    "remotion": "4.0.550",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "hyperframes": "^0.10.46",
+    "typescript": "^5.7.0"
+  }
+}
