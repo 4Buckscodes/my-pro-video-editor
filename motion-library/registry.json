@@ -542,7 +542,7 @@
       "defaultBackground": "transparent",
       "triggers": [],
       "defaultProps": {
-        "shape": "circle",
+        "shape": "rounded",
         "position": "top-right",
         "size": 360,
         "label": "Jafar",

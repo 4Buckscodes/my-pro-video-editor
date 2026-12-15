@@ -128,7 +128,7 @@ export type ToolCardProps = { name: string; tagline?: string; glyph?: string; po
 export type LowerThirdProps = { name: string; role: string };
 export type PipPosition = "top-right" | "top-left" | "bottom-right" | "bottom-left";
 export type PipCardProps = {
-  /** "circle" or "rounded" (a 4:5 portrait card). */
+  /** "rounded" (default, 4:5 portrait card) or "circle". */
   shape?: "circle" | "rounded";
   position?: PipPosition;
   /** Width in px of the card (circle: diameter). */
@@ -354,7 +354,7 @@ export const lowerThird: PieceMeta<LowerThirdProps> = {
 /** Where the talking head goes (1080x1920 canvas). The pipeline crops/places the face video into this rect. */
 export function pipGeometry(p: PipCardProps = {}) {
   const size = p.size ?? 360;
-  const shape = p.shape ?? "circle";
+  const shape = p.shape ?? "rounded";
   const w = size;
   const h = shape === "circle" ? size : Math.round(size * 1.25);
   const pos = p.position ?? "top-right";
@@ -373,7 +373,7 @@ export const pipCard: PieceMeta<PipCardProps> = {
   durations: d(3, 5, 8),
   defaultBackground: "transparent",
   triggers: [],
-  defaultProps: { shape: "circle", position: "top-right", size: 360, label: "Jafar", placeholder: true },
+  defaultProps: { shape: "rounded", position: "top-right", size: 360, label: "Jafar", placeholder: true },
   beatCount: () => 0,
   cues: () => [{ at: 0, sound: "whoosh_air", gain: -10 }],
 };
