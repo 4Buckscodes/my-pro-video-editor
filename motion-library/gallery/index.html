@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion Library</title>
+<style>
+  @font-face { font-family: MBlack; src: url(../public/fonts/Montserrat-Black.ttf); }
+  @font-face { font-family: MXBold; src: url(../public/fonts/Montserrat-ExtraBold.ttf); }
+  :root { --bg:#07080C; --panel:#0F1118; --edge:rgba(255,255,255,.09); --text:#F2EEE6; --muted:rgba(242,238,230,.58); --gold:#E3B865; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:radial-gradient(1200px 600px at 20% -10%, #1a1712 0%, transparent 60%), var(--bg); color:var(--text);
+         font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header { max-width:1320px; margin:0 auto; padding:56px 32px 24px; }
+  .eyebrow { font: 13px MXBold, sans-serif; letter-spacing:.32em; text-transform:uppercase; color:var(--gold); }
+  h1 { font: 56px/1.02 MBlack, sans-serif; letter-spacing:-.02em; margin:14px 0 14px; }
+  .lede { color:var(--muted); max-width:760px; font-size:17px; margin:0; }
+  .facts { display:flex; flex-wrap:wrap; gap:28px; margin:28px 0 0; padding:0; list-style:none; }
+  .facts li { color:var(--muted); font-size:13px; } .facts b { display:block; color:var(--text); font: 22px MBlack, sans-serif; }
+  .themes { display:flex; gap:18px; flex-wrap:wrap; margin-top:26px; }
+  .theme { display:flex; align-items:center; gap:10px; padding:8px 14px 8px 8px; border:1px solid var(--edge); border-radius:999px; font-size:13px; }
+  .theme i { display:flex; } .theme i span { width:16px; height:16px; border-radius:50%; margin-right:-5px; border:1px solid rgba(255,255,255,.15); }
+  nav { position:sticky; top:0; z-index:5; backdrop-filter:blur(14px); background:rgba(7,8,12,.78); border-bottom:1px solid var(--edge); }
+  nav div { max-width:1320px; margin:0 auto; padding:14px 32px; display:flex; gap:8px; flex-wrap:wrap; }
+  nav button { font: 13px MXBold, sans-serif; letter-spacing:.04em; color:var(--muted); background:transparent; border:1px solid var(--edge);
+               border-radius:999px; padding:8px 16px; cursor:pointer; }
+  nav button[aria-pressed=true] { color:#0b0b0b; background:var(--gold); border-color:var(--gold); }
+  main { max-width:1320px; margin:0 auto; padding:32px; display:grid; grid-template-columns:repeat(auto-fill, minmax(600px, 1fr)); gap:28px; }
+  .card { display:grid; grid-template-columns:220px 1fr; gap:24px; background:linear-gradient(160deg, rgba(255,255,255,.04), rgba(255,255,255,.01));
+          border:1px solid var(--edge); border-radius:22px; padding:18px; }
+  .card[hidden] { display:none; }
+  .phone { position:relative; aspect-ratio:9/16; border-radius:16px; overflow:hidden; background:#000; border:1px solid var(--edge); }
+  .phone video { width:100%; height:100%; object-fit:cover; display:block; }
+  .layout { position:absolute; left:10px; top:10px; font: 11px MXBold, sans-serif; letter-spacing:.12em; text-transform:uppercase;
+            background:rgba(0,0,0,.6); padding:4px 9px; border-radius:999px; color:var(--muted); }
+  .sound { position:absolute; right:10px; bottom:10px; width:38px; height:38px; border-radius:50%; border:1px solid rgba(255,255,255,.25);
+           background:rgba(0,0,0,.55); color:var(--text); font-size:16px; cursor:pointer; }
+  .sound:hover, .sound.on { background:var(--gold); color:#000; }
+  .missing { height:100%; display:flex; flex-direction:column; justify-content:center; padding:16px; text-align:center; color:var(--muted); font-size:12px; gap:8px; }
+  .cat { font: 11px MXBold, sans-serif; letter-spacing:.22em; text-transform:uppercase; color:var(--gold); }
+  h2 { font: 26px/1.1 MBlack, sans-serif; margin:6px 0 8px; letter-spacing:-.01em; }
+  .id { font: 12px Consolas, monospace; color:var(--muted); font-weight:400; margin-left:6px; }
+  .meta p { color:var(--muted); margin:0 0 14px; }
+  dl { display:grid; grid-template-columns:86px 1fr; gap:8px 12px; margin:0 0 12px; font-size:13px; }
+  dt { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.1em; padding-top:3px; }
+  dd { margin:0; }
+  .chip { display:inline-block; font: 12px Consolas, monospace; padding:2px 9px; border-radius:999px; border:1px solid var(--edge); margin:0 2px 4px 0; }
+  .chip.trig { color:var(--gold); border-color:rgba(227,184,101,.4); }
+  .chip.snd { color:#a9bbff; border-color:rgba(143,168,255,.35); }
+  .note { color:var(--muted); font-size:12.5px; }
+  details summary { cursor:pointer; color:var(--muted); font-size:13px; }
+  pre { font: 12px/1.45 Consolas, monospace; background:#0b0c11; border:1px solid var(--edge); border-radius:12px; padding:12px; overflow:auto; max-height:260px; }
+  footer { max-width:1320px; margin:0 auto; padding:8px 32px 60px; color:var(--muted); font-size:13px; }
+  footer code { font: 12.5px Consolas, monospace; color:var(--text); }
+  @media (max-width: 680px) { main { grid-template-columns:1fr; padding:16px; } .card { grid-template-columns:1fr; } .phone { max-width:280px; } h1 { font-size:40px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">Motion Library · 35 pieces</div>
+  <h1>Cinematic 9:16 graphics,<br>placed from the transcript.</h1>
+  <p class="lede">Every piece is themeable, stays inside the TikTok / Reels safe zone, ships with its own synced sound cues, renders with alpha for compositing, and comes in short, medium and long lengths. Hover a preview to play it; press ♪ to hear it.</p>
+  <ul class="facts">
+    <li><b>35</b>pieces</li>
+    <li><b>10</b>categories</li>
+    <li><b>8</b>synthesized sounds</li>
+    <li><b>1080×1920</b>30 fps</li>
+  </ul>
+  <div class="themes"><div class="theme"><i><span style="background:#06070B"></span><span style="background:#12141C"></span><span style="background:#E3B865"></span><span style="background:#8FA8FF"></span></i>&nbsp;&nbsp;Noir Gold <code class="id">theme="noir"</code></div><div class="theme"><i><span style="background:#070D1A"></span><span style="background:#14233F"></span><span style="background:#FFB400"></span><span style="background:#22D47B"></span></i>&nbsp;&nbsp;Jafar Navy <code class="id">theme="jafar"</code></div><div class="theme"><i><span style="background:#05060A"></span><span style="background:#0E1422"></span><span style="background:#4FD8FF"></span><span style="background:#A47BFF"></span></i>&nbsp;&nbsp;Electric <code class="id">theme="electric"</code></div></div>
+</header>
+<nav aria-label="Filter by category"><div>
+  <button aria-pressed="true" data-f="*">All</button>
+  <button aria-pressed="false" data-f="Kinetic text">Kinetic text</button><button aria-pressed="false" data-f="Data &amp; charts">Data &amp; charts</button><button aria-pressed="false" data-f="Cutaways">Cutaways</button><button aria-pressed="false" data-f="Overlays">Overlays</button><button aria-pressed="false" data-f="Real estate">Real estate</button><button aria-pressed="false" data-f="Social proof &amp; CTA">Social proof &amp; CTA</button><button aria-pressed="false" data-f="Mockups">Mockups</button><button aria-pressed="false" data-f="Tech">Tech</button><button aria-pressed="false" data-f="Transitions">Transitions</button><button aria-pressed="false" data-f="Backgrounds">Backgrounds</button>
+</div></nav>
+<main>
+<article class="card" data-cat="Kinetic text">
+  <div class="phone">
+    <video src="media/hook-title.mp4" poster="media/hook-title.jpg" muted loop playsinline preload="metadata"></video>
+         <button class="sound" title="Play with sound" aria-label="Play Hook Title with sound">♪</button>
+    <span class="layout">full</span>
+  </div>
+  <div class="meta">
+    <div class="cat">Kinetic text</div>
+    <h2>Hook Title <code class="id">hook-title</code></h2>
+    <p>Opening title for the first seconds. Lines rise out of a blur, a light band sweeps across the accent line, thin rules frame it.</p>
+    <dl>
+      <dt>Triggers</dt>
+      <dd><span class="chip trig" title="Placed over the first 2–4 s, using the edit's strongest line.">hook</span> <span class="note">Placed over the first 2–4 s, using the edit's strongest line.</span></dd>
+      <dt>Durations</dt>
+      <dd><span class="chip">short 2s</span> <span class="chip">medium 3s</span> <span class="chip">long 4s</span></dd>
+      <dt>Sound</dt>
+      <dd><span class="chip snd">whoosh_deep</span> <span class="chip snd">sub_hit</span> <span class="chip snd">shimmer</span></dd>
+    </dl>
+    <details><summary>Default props</summary><pre>{
+  &quot;kicker&quot;: &quot;LAGOS REAL ESTATE&quot;,
+  &quot;lines&quot;: [
+    &quot;I made ₦45M&quot;,
+    &quot;from one&quot;,
+    &quot;off-plan deal&quot;
+  ],
+  &quot;accentLine&quot;: 0
+}</pre></details>
+  </div>
+</article>
+<article class="card" data-cat="Kinetic text">
+  <div class="phone">
+    <video src="media/big-statement.mp4" poster="media/big-statement.jpg" muted loop playsinline preload="metadata"></video>
+         <button class="sound" title="Play with sound" aria-label="Play Big Statement with sound">♪</button>
+    <span class="layout">full</span>
+  </div>
+  <div class="meta">
+    <div class="cat">Kinetic text</div>
+    <h2>Big Statement <code class="id">big-statement</code></h2>
+    <p>Weighty word-by-word statement. Each word drops in from a soft blur on its beat; accent words land in the accent colour with a sub hit.</p>
+    <dl>
+      <dt>Triggers</dt>
+      <dd><span class="chip trig" title="Strong claims: never, always, biggest, mistake, secret, nobody, truth.">emphasis</span> <span class="note">Strong claims: never, always, biggest, mistake, secret, nobody, truth.</span></dd>
+      <dt>Durations</dt>
+      <dd><span class="chip">short 2s</span> <span class="chip">medium 3s</span> <span class="chip">long 4.5s</span></dd>
+      <dt>Sound</dt>
+      <dd><span class="chip snd">whoosh_air</span> <span class="chip snd">tick</span> <span class="chip snd">sub_hit</span></dd>
+    </dl>
+    <details><summary>Default props</summary><pre>{
+  &quot;pre&quot;: &quot;Most people&quot;,
+  &quot;words&quot;: [
+    &quot;never&quot;,
+    &quot;check&quot;,
+    &quot;the&quot;,
+    &quot;C of O&quot;
+  ],
+  &quot;accent&quot;: [
+    3
+  ]
+}</pre></details>
+  </div>
+</article>
+<article class="card" data-cat="Kinetic text">
+  <div class="phone">
+    <video src="media/big-words.mp4" poster="media/big-words.jpg" muted loop playsinline preload="metadata"></video>
+         <button class="sound" title="Play with sound" aria-label="Play Big Words with sound">♪</button>
+    <span class="layout">overlay · alpha</span>
+  </div>
+  <div class="meta">
+    <div class="cat">Kinetic text</div>
+    <h2>Big Words <code class="id">big-words</code></h2>
+    <p>Editorial: up to 3 huge white words fill the frame over the footage, one per line with equal margins, each appearing exactly as it's said. No bounce, no colour per word. Transparent.</p>
+    <dl>
+      <dt>Triggers</dt>
+      <dd><span class="chip trig" title="Editorial style (--style editorial): the strong-statement detector uses big words instead of the big statement.">emphasis</span> <span class="note">Editorial style (--style editorial): the strong-statement detector uses big words instead of the big statement.</span></dd>
+      <dt>Durations</dt>
+      <dd><span class="chip">short 1.5s</span> <span class="chip">medium 2.5s</span> <span class="chip">long 4s</span></dd>
+      <dt>Sound</dt>
+      <dd><span class="note">silent</span></dd>
+    </dl>
+    <details><summary>Default props</summary><pre>{
+  &quot;words&quot;: [
+    &quot;BET&quot;,
+    &quot;ON&quot;,
+    &quot;YOURSELF&quot;
+  ],
+  &quot;color&quot;: &quot;#FFFFFF&quot;,
+  &quot;dim&quot;: 0.35,
+  &quot;layout&quot;: &quot;fill&quot;
+}</pre></details>
+  </div>
+</article>
+<article class="card" data-cat="Kinetic text">
+  <div class="phone">
+    <video src="media/quote-card.mp4" poster="media/quote-card.jpg" muted loop playsinline preload="metadata"></video>
+         <button class="sound" title="Play with sound" aria-label="Play Quote Card with sound">♪</button>
+    <span class="layout">full</span>
+  </div>
+  <div class="meta">
+    <div class="cat">Kinetic text</div>
+    <h2>Quote Card <code class="id">quote-card</code></h2>
+    <p>A big accent quote mark, then the quote revealing word by word with key words lit in the accent colour; the author and role arrive behind a drawn rule.</p>
+    <dl>
+      <dt>Triggers</dt>
+      <dd><span class="chip trig" title="&quot;X said …&quot;, &quot;as X says …&quot;, &quot;according to X&quot;: a named person and their words.">quote</span> <span class="note">&quot;X said …&quot;, &quot;as X says …&quot;, &quot;according to X&quot;: a named person and their words.</span></dd>
+      <dt>Durations</dt>
+      <dd><span class="chip">short 3s</span> <span class="chip">medium 4.5s</span> <span class="chip">long 6s</span></dd>
+      <dt>Sound</dt>
+      <dd><span class="chip snd">whoosh_air</span> <span class="chip snd">shimmer</span> <span class="chip snd">glint</span></dd>
+    </dl>
+    <details><summary>Default props</summary><pre>{
+  &quot;quote&quot;: &quot;Be fearful when others are greedy.&quot;,
+  &quot;author&quot;: &quot;Warren Buffett&quot;,
+  &quot;role&quot;: &quot;Investor&quot;,
+  &quot;highlight&quot;: [
+    &quot;fearful&quot;,
+    &quot;greedy&quot;
+  ]
+}</pre></details>
+  </div>
+</article>
+<article class="card" data-cat="Data &amp; charts">
+  <div class="phone">
+    <video src="media/stat-counter.mp4" poster="media/stat-counter.jpg" muted loop playsinline preload="metadata"></video>
+         <button class="sound" title="Play with sound" aria-label="Play Stat Counter with sound">♪</button>
+    <span class="layout">full</span>
+  </div>
+  <div class="meta">
+    <div class="cat">Data &amp; charts</div>
+    <h2>Stat Counter <code class="id">stat-counter</code></h2>
+    <p>One big figure counting up inside a drawing arc, with a label and an optional trend chip. Ticks while counting, sub hit when it lands.</p>
+    <dl>
+      <dt>Triggers</dt>
+      <dd><span class="chip trig" title="Any spoken money figure, percentage or multiple (₦45 million, 30%, 3x).">number</span> <span class="note">Any spoken money figure, percentage or multiple (₦45 million, 30%, 3x).</span></dd>
+      <dt>Durations</dt>
+      <dd><span class="chip">short 2.5s</span> <span class="chip">medium 3.5s</span> <span class="chip">long 5s</span></dd>
+      <dt>Sound</dt>
+      <dd><span class="chip snd">whoosh_air</span> <span class="chip snd">tick</span> <span class="chip snd">sub_hit</span> <span class="chip snd">shimmer</span></dd>
+    </dl>
+    <details><summary>Default props</summary><pre>{
+  &quot;value&quot;: 45,
+  &quot;prefix&quot;: &quot;₦&quot;,
+  &quot;suffix&quot;: &quot;M&quot;,
+  &quot;label&quot;: &quot;PROFIT ON ONE UNIT&quot;,
+  &quot;sublabel&quot;: &quot;Bought off-plan in 2023&quot;,
+  &quot;trend&quot;: &quot;up&quot;
+}</pre></details>
+  </div>
+</article>
+<article class="card" data-cat="Data &amp; charts">
+  <div class="phone">
+    <video src="media/percent-ring.mp4" poster="media/percent-ring.jpg" muted loop playsinline preload="metadata"></video>
+         <button class="sound" title="Play with sound" aria-label="Play Percent Ring with sound">♪</button>
+    <span class="layout">full</span>
+  </div>
+  <div class="meta">
+    <div class="cat">Data &amp; charts</div>
+    <h2>Percent Ring <code class="id">percent-ring</code></h2>
+    <p>A thick ring fills to the percentage while the number counts up, with a glowing head on the arc and a label underneath. Used instead of the stat counter for percentages.</p>
+    <dl>
+      <dt>Triggers</dt>
+      <dd><span class="chip trig" title="Any spoken percentage up to 100% (&quot;99%&quot;, &quot;thirty percent&quot;).">percent</span> <span class="note">Any spoken percentage up to 100% (&quot;99%&quot;, &quot;thirty percent&quot;).</span></dd>
+      <dt>Durations</dt>
+      <dd><span class="chip">short 2.5s</span> <span class="chip">medium 3.5s</span> <span class="chip">long 5s</span></dd>
+      <dt>Sound</dt>
+      <dd><span class="chip snd">whoosh_air</span> <span class="chip snd">tick</span> <span class="chip snd">sub_hit</span> <span class="chip snd">shimmer</span></dd>
+    </dl>
+    <details><summary>Default props</summary><pre>{
+  &quot;value&quot;: 99,
+  &quot;label&quot;: &quot;OF HIS WEALTH&quot;,
+  &quot;sublabel&quot;: &quot;came after he turned 50&quot;
+}</pre></details>
+  </div>
+</article>
+<article class="card" data-cat="Data &amp; charts">
+  <div class="phone">
+    <video src="media/bar-chart.mp4" poster="media/bar-chart.jpg" muted loop playsinline preload="metadata"></video>
+         <button class="sound" title="Play with sound" aria-label="Play Bar Chart with sound">♪</button>
+    <span class="layout">full</span>
+  </div>
+  <div class="meta">
+    <div class="cat">Data &amp; charts</div>
+    <h2>Bar Chart <code class="id">bar-chart</code></h2>
+    <p>Vertical bars rise in sequence with counting values; the highlighted bar glows in the accent colour. Up to 6 bars.</p>
+    <dl>
+      <dt>Triggers</dt>
+      <dd><span class="chip trig" title="2–6 figures spoken within ~8 s (prices by year, area vs area).">numbers</span> <span class="note">2–6 figures spoken within ~8 s (prices by year, area vs area).</span></dd>
+      <dt>Durations</dt>
+      <dd><span class="chip">short 3.5s</span> <span class="chip">medium 5s</span> <span class="chip">long 6.5s</span></dd>
+      <dt>Sound</dt>
+      <dd><span class="chip snd">whoosh_deep</span> <span class="chip snd">whoosh_air</span> <span class="chip snd">sub_hit</span> <span class="chip snd">shimmer</span></dd>
+    </dl>
+    <details><summary>Default props</summary><pre>{
+  &quot;title&quot;: &quot;PRICE PER SQM&quot;,
+  &quot;unit&quot;: &quot;₦&quot;,
+  &quot;suffix&quot;: &quot;K&quot;,
+  &quot;bars&quot;: [
+    {
+      &quot;label&quot;: &quot;2021&quot;,
+      &quot;value&quot;: 180
+    },
+    {
+      &quot;label&quot;: &quot;2022&quot;,
+      &quot;value&quot;: 240
+    },
+    {
+      &quot;label&quot;: &quot;2023&quot;,
+      &quot;value&quot;: 310
+    },
+    {
+      &quot;label&quot;: &quot;2024&quot;,
+      &quot;value&quot;: 455,
+      &quot;highlight&quot;: true
+    }
+  ]
+}</pre></details>
+  </div>
+</article>
+<article class="card" data-cat="Data &amp; charts">
+  <div class="phone">
+    <video src="media/line-chart.mp4" poster="media/line-chart.jpg" muted loop playsinline preload="metadata"></video>
+         <button class="sound" title="Play with sound" aria-label="Play Line Chart with sound">♪</button>
+    <span class="layout">full</span>
+  </div>
+  <div class="meta">
+    <div class="cat">Data &amp; charts</div>
+    <h2>Line Chart <code class="id">line-chart</code></h2>
+    <p>A glowing line draws through 3–8 points over a soft gradient area; each dot lands on its spoken word and the last value is called out.</p>
+    <dl>
+      <dt>Triggers</dt>
+      <dd><span class="chip trig" title="3+ figures tied to years within ~10 s (prices by year, growth over time).">trend</span> <span class="note">3+ figures tied to years within ~10 s (prices by year, growth over time).</span></dd>
+      <dt>Durations</dt>
+      <dd><span class="chip">short 3.5s</span> <span class="chip">medium 5s</span> <span class="chip">long 7s</span></dd>
+      <dt>Sound</dt>
+      <dd><span class="chip snd">whoosh_deep</span> <span class="chip snd">tick</span> <span class="chip snd">sub_hit</span> <span class="chip snd">shimmer</span></dd>
+    </dl>
+    <details><summary>Default props</summary><pre>{
+  &quot;title&quot;: &quot;PRICE PER SQM&quot;,
+  &quot;unit&quot;: &quot;₦&quot;,
+  &quot;suffix&quot;: &quot;K&quot;,
+  &quot;points&quot;: [
+    {
+      &quot;label&quot;: &quot;2020&quot;,
+      &quot;value&quot;: 150
+    },
+    {
+      &quot;label&quot;: &quot;2021&quot;,
+      &quot;value&quot;: 180
+    },
+    {
+      &quot;label&quot;: &quot;2022&quot;,
+      &quot;value&quot;: 240
+    },
+    {
+      &quot;label&quot;: &quot;2023&quot;,
+      &quot;value&quot;: 310
+    },
+    {
+      &quot;label&quot;: &quot;2024&quot;,
+      &quot;value&quot;: 455
+    }
+  ]
+}</pre></details>
+  </div>
+</article>
+<article class="card" data-cat="Data &amp; charts">
+  <div class="phone">
+    <video src="media/kpi-row.mp4" poster="media/kpi-row.jpg" muted loop playsinline preload="metadata"></video>
+         <button class="sound" title="Play with sound" aria-label="Play KPI Row with sound">♪</button>
+    <span class="layout">full</span>
+  </div>
+  <div class="meta">
+    <div class="cat">Data &amp; charts</div>
+    <h2>KPI Row <code class="id">kpi-row</code></h2>
+    <p>2–4 glass tiles, each a big figure with a label, landing one by one on the spoken numbers; the highlighted tile glows.</p>
+    <dl>
+      <dt>Triggers</dt>
+      <dd><span class="chip trig" title="3+ figures of different kinds within ~10 s (price, rent, ROI, years).">kpis</span> <span class="note">3+ figures of different kinds within ~10 s (price, rent, ROI, years).</span></dd>
+      <dt>Durations</dt>
+      <dd><span class="chip">short 3.5s</span> <span class="chip">medium 5s</span> <span class="chip">long 6.5s</span></dd>
+      <dt>Sound</dt>
+      <dd><span class="chip snd">whoosh_air</span> <span class="chip snd">tick</span> <span class="chip snd">sub_hit</span> <span class="chip snd">shimmer</span></dd>
+    </dl>
+    <details><summary>Default props</summary><pre>{
+  &quot;title&quot;: &quot;ONE STUDIO, THE NUMBERS&quot;,
+  &quot;items&quot;: [
+    {
+      &quot;label&quot;: &quot;PRICE&quot;,
+      &quot;value&quot;: &quot;₦15M&quot;,
+      &quot;sub&quot;: &quot;fully furnished&quot;
+    },
+    {
+      &quot;label&quot;: &quot;PER NIGHT&quot;,
+      &quot;value&quot;: &quot;₦70K&quot;
+    },
+    {
+      &quot;label&quot;: &quot;PER YEAR&quot;,
+      &quot;value&quot;: &quot;₦24M&quot;,
+      &quot;highlight&quot;: true
+    },
+    {
+      &quot;label&quot;: &quot;LEASE&quot;,
+      &quot;value&quot;: &quot;15 YRS&quot;
+    }
+  ]
+}</pre></details>
+  </div>
+</article>
+<article class="card" data-cat="Data &amp; charts">
+  <div class="phone">
+    <video src="media/timeline.mp4" poster="media/timeline.jpg" muted loop playsinline preload="metadata"></video>
+         <button class="sound" title="Play with sound" aria-label="Play Timeline with sound">♪</button>
+    <span class="layout">full</span>
+  </div>
+  <div class="meta">
+    <div class="cat">Data &amp; charts</div>
+    <h2>Timeline <code class="id">timeline</code></h2>
+    <p>A vertical line draws down through 2–5 ages or years; each node lights on its spoken word and the highlighted one glows with a hit.</p>
+    <dl>
+      <dt>Triggers</dt>
+      <dd><span class="chip trig" title="2+ ages or years close together: &quot;at 25, 30, 35&quot;, &quot;in 2019 … by 2024&quot;, &quot;age of 11&quot;.">timeline</span> <span class="note">2+ ages or years close together: &quot;at 25, 30, 35&quot;, &quot;in 2019 … by 2024&quot;, &quot;age of 11&quot;.</span></dd>
+      <dt>Durations</dt>
+      <dd><span class="chip">short 3.5s</span> <span class="chip">medium 5s</span> <span class="chip">long 7s</span></dd>
+      <dt>Sound</dt>
+      <dd><span class="chip snd">whoosh_deep</span> <span class="chip snd">tick</span> <span class="chip snd">sub_hit</span> <span class="chip snd">shimmer</span></dd>
+    </dl>
+    <details><summary>Default props</summary><pre>{
+  &quot;title&quot;: &quot;THE LONG GAME&quot;,
+  &quot;points&quot;: [
+    {
+      &quot;label&quot;: &quot;11&quot;,
+      &quot;caption&quot;: &quot;First investment&quot;
+    },
+    {
+      &quot;label&quot;: &quot;30&quot;,
+      &quot;caption&quot;: &quot;Still compounding&quot;
+    },
+    {
+      &quot;label&quot;: &quot;50+&quot;,
+      &quot;caption&quot;: &quot;99% of the wealth&quot;,
+      &quot;highlight&quot;: true
+    }
+  ]
+}</pre></details>
+  </div>
+</article>
+<article class="card" data-cat="Cutaways">
+  <div class="phone">
+    <video src="media/steps-list.mp4" poster="media/steps-list.jpg" muted loop playsinline preload="metadata"></video>
+         <button class="sound" title="Play with sound" aria-label="Play Steps List with sound">♪</button>
+    <span class="layout">full</span>
+  </div>
+  <div class="meta">
+    <div class="cat">Cutaways</div>
+    <h2>Steps List <code class="id">steps-list</code></h2>
+    <p>Numbered steps revealed one per beat along a vertical light line that draws downward. 2–5 items.</p>
+    <dl>
+      <dt>Triggers</dt>
+      <dd><span class="chip trig" title="&quot;three things&quot;, &quot;step one&quot;, &quot;first … second …&quot; — each item on its spoken word.">list</span> <span class="note">&quot;three things&quot;, &quot;step one&quot;, &quot;first … second …&quot; — each item on its spoken word.</span></dd>
+      <dt>Durations</dt>
+      <dd><span class="chip">short 3.5s</span> <span class="chip">medium 5s</span> <span class="chip">long 7s</span></dd>
+      <dt>Sound</dt>
+      <dd><span class="chip snd">whoosh_deep</span> <span class="chip snd">whoosh_air</span> <span class="chip snd">tick</span></dd>
+    </dl>
+    <details><summary>Default props</summary><pre>{
+  &quot;title&quot;: &quot;BEFORE YOU BUY OFF-PLAN&quot;,
+  &quot;items&quot;: [
+    &quot;Verify the C of O&quot;,
+    &quot;Check the developer's track record&quot;,
+    &quot;Get the payment plan in writing&quot;
+  ]
+}</pre></details>
+  </div>
+</article>
+<article class="card" data-cat="Cutaways">
+  <div class="phone">
+    <video src="media/comparison.mp4" poster="media/comparison.jpg" muted loop playsinline preload="metadata"></video>
+         <button class="sound" title="Play with sound" aria-label="Play Comparison with sound">♪</button>
+    <span class="layout">full</span>
+  </div>
+  <div class="meta">
+    <div class="cat">Cutaways</div>
+    <h2>Comparison <code class="id">comparison</code></h2>
+    <p>Two glass panels slide in from opposite sides, a VS seal lands between them, then the winning side lifts and glows.</p>
+    <dl>
+      <dt>Triggers</dt>
+      <dd><span class="chip trig" title="&quot;vs&quot;, &quot;versus&quot;, &quot;instead of&quot;, &quot;compared to&quot;, &quot;rather than&quot;.">comparison</span> <span class="note">&quot;vs&quot;, &quot;versus&quot;, &quot;instead of&quot;, &quot;compared to&quot;, &quot;rather than&quot;.</span></dd>
+      <dt>Durations</dt>
+      <dd><span class="chip">short 4s</span> <span class="chip">medium 5.5s</span> <span class="chip">long 7.5s</span></dd>
+      <dt>Sound</dt>
+      <dd><span class="chip snd">whoosh_deep</span> <span class="chip snd">whoosh_air</span> <span class="chip snd">sub_hit</span> <span class="chip snd">shimmer</span></dd>
+    </dl>
+    <details><summary>Default props</summary><pre>{
+  &quot;title&quot;: &quot;WHERE YOUR ₦50M GOES&quot;,
+  &quot;left&quot;: {
+    &quot;label&quot;: &quot;Rent&quot;,
+    &quot;points&quot;: [
+      &quot;₦0 equity&quot;,
+      &quot;Rises yearly&quot;,
+      &quot;Landlord's rules&quot;
+    ]
+  },
+  &quot;right&quot;: {
+    &quot;label&quot;: &quot;Off-plan&quot;,
+    &quot;points&quot;: [
+      &quot;You own it&quot;,
+      &quot;+40% on handover&quot;,
+      &quot;Pay in instalments&quot;
+    ]
+  },
+  &quot;winner&quot;: &quot;right&quot;
+}</pre></details>
+  </div>
+</article>
+<article class="card" data-cat="Cutaways">
+  <div class="phone">
+    <video src="media/before-after.mp4" poster="media/before-after.jpg" muted loop playsinline preload="metadata"></video>
+         <button class="sound" title="Play with sound" aria-label="Play Before / After with sound">♪</button>
+    <span class="layout">full</span>
+  </div>
+  <div class="meta">
+    <div class="cat">Cutaways</div>
+    <h2>Before / After <code class="id">before-after</code></h2>
+    <p>Two stacked panels: BEFORE settles in muted, an arrow draws down, then AFTER wipes in glowing while BEFORE dims. Values auto-fit.</p>
+    <dl>
+      <dt>Triggers</dt>
+      <dd><span class="chip trig" title="&quot;from X to Y&quot;, &quot;used to … now&quot;, &quot;before … after&quot;.">before-after</span> <span class="note">&quot;from X to Y&quot;, &quot;used to … now&quot;, &quot;before … after&quot;.</span></dd>
+      <dt>Durations</dt>
+      <dd><span class="chip">short 3.5s</span> <span class="chip">medium 5s</span> <span class="chip">long 6.5s</span></dd>
+      <dt>Sound</dt>
+      <dd><span class="chip snd">whoosh_air</span> <span class="chip snd">whoosh_deep</span> <span class="chip snd">sub_hit</span> <span class="chip snd">shimmer</span></dd>
+    </dl>
+    <details><summary>Default props</summary><pre>{
+  &quot;title&quot;: &quot;WHAT CHANGED&quot;,
+  &quot;before&quot;: {
+    &quot;label&quot;: &quot;BEFORE&quot;,
+    &quot;value&quot;: &quot;₦10M&quot;,
+    &quot;caption&quot;: &quot;Off-plan price&quot;
+  },
+  &quot;after&quot;: {
+    &quot;label&quot;: &quot;AFTER&quot;,
+    &quot;value&quot;: &quot;₦17M&quot;,
+    &quot;caption&quot;: &quot;Fully furnished&quot;
+  }
+}</pre></details>
+  </div>
+</article>
+<article class="card" data-cat="Cutaways">
+  <div class="phone">
+    <video src="media/flywheel.mp4" poster="media/flywheel.jpg" muted loop playsinline preload="metadata"></video>
+         <button class="sound" title="Play with sound" aria-label="Play Flywheel with sound">♪</button>
+    <span class="layout">full</span>
+  </div>
+  <div class="meta">
+    <div class="cat">Cutaways</div>
+    <h2>Flywheel <code class="id">flywheel</code></h2>
+    <p>3–5 stages on a slowly turning ring with arrows between them and the core idea in the centre; each stage lights on its beat. With no stages it becomes a pulsing concept ring.</p>
+    <dl>
+      <dt>Triggers</dt>
+      <dd><span class="chip trig" title="&quot;ripple effect&quot;, &quot;snowball&quot;, &quot;cycle&quot;, &quot;loop&quot;, &quot;flywheel&quot;, &quot;compound effect&quot;.">concept</span> <span class="note">&quot;ripple effect&quot;, &quot;snowball&quot;, &quot;cycle&quot;, &quot;loop&quot;, &quot;flywheel&quot;, &quot;compound effect&quot;.</span></dd>
+      <dt>Durations</dt>
+      <dd><span class="chip">short 3.5s</span> <span class="chip">medium 5s</span> <span class="chip">long 7s</span></dd>
+      <dt>Sound</dt>
+      <dd><span class="chip snd">whoosh_deep</span> <span class="chip snd">shimmer</span> <span class="chip snd">tick</span> <span class="chip snd">sub_hit</span></dd>
+    </dl>
+    <details><summary>Default props</summary><pre>{
+  &quot;title&quot;: &quot;HOW IT COMPOUNDS&quot;,
+  &quot;center&quot;: &quot;COMPOUNDING&quot;,
+  &quot;steps&quot;: [
+    &quot;Invest&quot;,
+    &quot;Earn&quot;,
+    &quot;Reinvest&quot;,
+    &quot;Grow&quot;
+  ]
+}</pre></details>
+  </div>
+</article>
+<article class="card" data-cat="Overlays">
+  <div class="phone">
+    <video src="media/tool-card.mp4" poster="media/tool-card.jpg" muted loop playsinline preload="metadata"></video>
+         <button class="sound" title="Play with sound" aria-label="Play Tool Card with sound">♪</button>
+    <span class="layout">overlay · alpha</span>
+  </div>
+  <div class="meta">
+    <div class="cat">Overlays</div>
+    <h2>Tool Card <code class="id">tool-card</code></h2>
+    <p>Glass card with a monogram tile that glides in when a tool or product is named. Transparent, sits in the upper safe area above the face.</p>
+    <dl>
+      <dt>Triggers</dt>
+      <dd><span class="chip trig" title="A known tool/product name (ChatGPT, Claude, Python, Excel, Notion, Canva…).">tool</span> <span class="note">A known tool/product name (ChatGPT, Claude, Python, Excel, Notion, Canva…).</span></dd>
+      <dt>Durations</dt>
+      <dd><span class="chip">short 2s</span> <span class="chip">medium 3s</span> <span class="chip">long 4s</span></dd>
+      <dt>Sound</dt>
+      <dd><span class="chip snd">whoosh_air</span> <span class="chip snd">glint</span></dd>
+    </dl>
+    <details><summary>Default props</summary><pre>{
+  &quot;name&quot;: &quot;Python&quot;,
+  &quot;tagline&quot;: &quot;Cleans 10,000 listings in seconds&quot;,
+  &quot;glyph&quot;: &quot;Py&quot;,
+  &quot;position&quot;: &quot;top&quot;
+}</pre></details>
+  </div>
+</article>
+<article class="card" data-cat="Overlays">
+  <div class="phone">
+    <video src="media/lower-third.mp4" poster="media/lower-third.jpg" muted loop playsinline preload="metadata"></video>
+         <button class="sound" title="Play with sound" aria-label="Play Lower Third with sound">♪</button>
+    <span class="layout">overlay · alpha</span>
+  </div>
+  <div class="meta">
+    <div class="cat">Overlays</div>
+    <h2>Lower Third <code class="id">lower-third</code></h2>
+    <p>Name and role reveal behind a drawing accent line, sitting just above the caption zone. Transparent.</p>
+    <dl>
+      <dt>Triggers</dt>
+      <dd><span class="chip trig" title="&quot;my name is …&quot;, &quot;I'm … and I …&quot; in the first ~15 s.">intro</span> <span class="note">&quot;my name is …&quot;, &quot;I'm … and I …&quot; in the first ~15 s.</span></dd>
+      <dt>Durations</dt>
+      <dd><span class="chip">short 2.5s</span> <span class="chip">medium 3.5s</span> <span class="chip">long 5s</span></dd>
+      <dt>Sound</dt>
+      <dd><span class="chip snd">whoosh_air</span> <span class="chip snd">glint</span></dd>
+    </dl>
+    <details><summary>Default props</summary><pre>{
+  &quot;name&quot;: &quot;Jafar Olawale&quot;,
+  &quot;role&quot;: &quot;Real estate · Lagos&quot;
+}</pre></details>
+  </div>
+</article>
+<article class="card" data-cat="Overlays">
+  <div class="phone">
+    <video src="media/pip-card.mp4" poster="media/pip-card.jpg" muted loop playsinline preload="metadata"></video>
+         <button class="sound" title="Play with sound" aria-label="Play PiP Talking Head with sound">♪</button>
+    <span class="layout">overlay · alpha</span>
+  </div>
+  <div class="meta">
+    <div class="cat">Overlays</div>
+    <h2>PiP Talking Head <code class="id">pip-card</code></h2>
+    <p>Themed picture-in-picture frame for the talking head: an accent ring draws itself, the card pops in with a soft glow, optional name chip. Set placeholder:false for real renders: the interior stays transparent so the pipeline can place the face video in it (geometry from pipGeometry). Transparent.</p>
+    <dl>
+      <dt>Triggers</dt>
+      <dd><span class="note">Manual / used inside other pieces</span></dd>
+      <dt>Durations</dt>
+      <dd><span class="chip">short 3s</span> <span class="chip">medium 5s</span> <span class="chip">long 8s</span></dd>
+      <dt>Sound</dt>
+      <dd><span class="chip snd">whoosh_air</span></dd>
+    </dl>
+    <details><summary>Default props</summary><pre>{
+  &quot;shape&quot;: &quot;rounded&quot;,
+  &quot;position&quot;: &quot;top-right&quot;,
+  &quot;size&quot;: 360,
+  &quot;label&quot;: &quot;Jafar&quot;,
+  &quot;placeholder&quot;: true
+}</pre></details>
+  </div>
+</article>
+<article class="card" data-cat="Overlays">
+  <div class="phone">
+    <video src="media/callout.mp4" poster="media/callout.jpg" muted loop playsinline preload="metadata"></video>
+         <button class="sound" title="Play with sound" aria-label="Play Callout with sound">♪</button>
+    <span class="layout">overlay · alpha</span>
+  </div>
+  <div class="meta">
+    <div class="cat">Overlays</div>
+    <h2>Callout <code class="id">callout</code></h2>
+    <p>A key term in a dark pill with a hand-drawn accent underline (or circle) that draws itself, plus a small note. Transparent, sits in the free band away from the face.</p>
+    <dl>
+      <dt>Triggers</dt>
+      <dd><span class="chip trig" title="First strong mention of the talk's key term (a content word said 4+ times).">keyterm</span> <span class="note">First strong mention of the talk's key term (a content word said 4+ times).</span></dd>
+      <dt>Durations</dt>
+      <dd><span class="chip">short 1.5s</span> <span class="chip">medium 2.2s</span> <span class="chip">long 3s</span></dd>
+      <dt>Sound</dt>
+      <dd><span class="chip snd">whoosh_air</span> <span class="chip snd">glint</span></dd>
+    </dl>
+    <details><summary>Default props</summary><pre>{
+  &quot;text&quot;: &quot;COMPOUNDING&quot;,
+  &quot;note&quot;: &quot;the whole idea&quot;,
+  &quot;position&quot;: &quot;top&quot;,
+  &quot;mark&quot;: &quot;underline&quot;
+}</pre></details>
+  </div>
+</article>
+<article class="card" data-cat="Real estate">
+  <div class="phone">
+    <video src="media/listing-card.mp4" poster="media/listing-card.jpg" muted loop playsinline preload="metadata"></video>
+         <button class="sound" title="Play with sound" aria-label="Play Listing Card with sound">♪</button>
+    <span class="layout">full</span>
+  </div>
+  <div class="meta">
+    <div class="cat">Real estate</div>
+    <h2>Listing Card <code class="id">listing-card</code></h2>
+    <p>Property photo with a slow push-in, then a glass info panel: price lands with a hit, spec chips reveal one by one, status tag glints.</p>
+    <dl>
+      <dt>Triggers</dt>
+      <dd><span class="chip trig" title="Property words (bedroom, duplex, sqm, terrace, land, apartment) near a price.">realestate</span> <span class="note">Property words (bedroom, duplex, sqm, terrace, land, apartment) near a price.</span></dd>
+      <dt>Durations</dt>
+      <dd><span class="chip">short 3.5s</span> <span class="chip">medium 5s</span> <span class="chip">long 7s</span></dd>
+      <dt>Sound</dt>
+      <dd><span class="chip snd">whoosh_deep</span> <span class="chip snd">sub_hit</span> <span class="chip snd">tick</span> <span class="chip snd">glint</span></dd>
+    </dl>
+    <details><summary>Default props</summary><pre>{
+  &quot;image&quot;: &quot;broll/16791339.jpg&quot;,
+  &quot;price&quot;: &quot;₦285,000,000&quot;,
+  &quot;title&quot;: &quot;4-Bed Contemporary Villa&quot;,
+  &quot;location&quot;: &quot;Lekki Phase 1, Lagos&quot;,
+  &quot;specs&quot;: [
+    &quot;4 Bed&quot;,
+    &quot;5 Bath&quot;,
+    &quot;450 sqm&quot;,
+    &quot;Pool&quot;
+  ],
+  &quot;tag&quot;: &quot;FOR SALE&quot;
+}</pre></details>
+  </div>
+</article>
+<article class="card" data-cat="Real estate">
+  <div class="phone">
+    <video src="media/market-stats.mp4" poster="media/market-stats.jpg" muted loop playsinline preload="metadata"></video>
+         <button class="sound" title="Play with sound" aria-label="Play Market Stats with sound">♪</button>
+    <span class="layout">full</span>
+  </div>
+  <div class="meta">
+    <div class="cat">Real estate</div>
+    <h2>Market Stats <code class="id">market-stats</code></h2>
+    <p>An area card: photo header with a location pin and tag, then 2–4 stat rows that slide in with hairline dividers as each figure is said.</p>
+    <dl>
+      <dt>Triggers</dt>
+      <dd><span class="chip trig" title="A Lagos/Abuja area name with 2+ figures within ~15 s.">area-stats</span> <span class="note">A Lagos/Abuja area name with 2+ figures within ~15 s.</span></dd>
+      <dt>Durations</dt>
+      <dd><span class="chip">short 3.5s</span> <span class="chip">medium 5s</span> <span class="chip">long 6.5s</span></dd>
+      <dt>Sound</dt>
+      <dd><span class="chip snd">whoosh_deep</span> <span class="chip snd">glint</span> <span class="chip snd">tick</span> <span class="chip snd">sub_hit</span></dd>
+    </dl>
+    <details><summary>Default props</summary><pre>{
+  &quot;location&quot;: &quot;Abule-Ijesha, Yaba&quot;,
+  &quot;subtitle&quot;: &quot;Lagos Mainland&quot;,
+  &quot;image&quot;: &quot;broll/38040969.jpg&quot;,
+  &quot;tag&quot;: &quot;HIGH DEMAND&quot;,
+  &quot;stats&quot;: [
+    {
+      &quot;label&quot;: &quot;Studio, off-plan&quot;,
+      &quot;value&quot;: &quot;₦10M&quot;
+    },
+    {
+      &quot;label&quot;: &quot;Shortlet per night&quot;,
+      &quot;value&quot;: &quot;₦70K&quot;
+    },
+    {
+      &quot;label&quot;: &quot;Yearly potential&quot;,
+      &quot;value&quot;: &quot;₦24M&quot;
+    }
+  ]
+}</pre></details>
+  </div>
+</article>
+<article class="card" data-cat="Real estate">
+  <div class="phone">
+    <video src="media/map-callout.mp4" poster="media/map-callout.jpg" muted loop playsinline preload="metadata"></video>
+         <button class="sound" title="Play with sound" aria-label="Play Map Callout with sound">♪</button>
+    <span class="layout">full</span>
+  </div>
+  <div class="meta">
+    <div class="cat">Real estate</div>
+    <h2>Map Callout <code class="id">map-callout</code></h2>
+    <p>A stylised street grid (not to scale): the main pin drops with a pulse, then dashed routes draw out to 1–3 landmarks with travel-time chips.</p>
+    <dl>
+      <dt>Triggers</dt>
+      <dd><span class="chip trig" title="A place plus &quot;close to / walk to / minutes from / access to&quot; a landmark.">proximity</span> <span class="note">A place plus &quot;close to / walk to / minutes from / access to&quot; a landmark.</span></dd>
+      <dt>Durations</dt>
+      <dd><span class="chip">short 3.5s</span> <span class="chip">medium 5s</span> <span class="chip">long 6.5s</span></dd>
+      <dt>Sound</dt>
+      <dd><span class="chip snd">whoosh_air</span> <span class="chip snd">sub_hit</span> <span class="chip snd">tick</span></dd>
+    </dl>
+    <details><summary>Default props</summary><pre>{
+  &quot;place&quot;: &quot;Abule-Ijesha&quot;,
+  &quot;area&quot;: &quot;Yaba, Lagos&quot;,
+  &quot;landmarks&quot;: [
+    {
+      &quot;name&quot;: &quot;UNILAG&quot;,
+      &quot;time&quot;: &quot;5 MIN&quot;
+    },
+    {
+      &quot;name&quot;: &quot;Yabatech&quot;,
+      &quot;time&quot;: &quot;WALK&quot;
+    },
+    {
+      &quot;name&quot;: &quot;The Island&quot;,
+      &quot;time&quot;: &quot;VIA 3RD MAINLAND&quot;
+    }
+  ]
+}</pre></details>
+  </div>
+</article>
+<article class="card" data-cat="Social proof &amp; CTA">
+  <div class="phone">
+    <video src="media/end-card.mp4" poster="media/end-card.jpg" muted loop playsinline preload="metadata"></video>
+         <button class="sound" title="Play with sound" aria-label="Play End Card with sound">♪</button>
+    <span class="layout">full</span>
+  </div>
+  <div class="meta">
+    <div class="cat">Social proof &amp; CTA</div>
+    <h2>End Card <code class="id">end-card</code></h2>
+    <p>Closing card: avatar (photo or monogram) with a glowing ring, name and role, then a pulsing call-to-action button with a light sweep and small action chips.</p>
+    <dl>
+      <dt>Triggers</dt>
+      <dd><span class="chip trig" title="&quot;send me a DM&quot;, &quot;follow&quot;, &quot;link in bio&quot;, or the sign-off in the last quarter of the talk.">cta</span> <span class="note">&quot;send me a DM&quot;, &quot;follow&quot;, &quot;link in bio&quot;, or the sign-off in the last quarter of the talk.</span></dd>
+      <dt>Durations</dt>
+      <dd><span class="chip">short 2.5s</span> <span class="chip">medium 3.5s</span> <span class="chip">long 5s</span></dd>
+      <dt>Sound</dt>
+      <dd><span class="chip snd">whoosh_deep</span> <span class="chip snd">glint</span> <span class="chip snd">sub_hit</span> <span class="chip snd">shimmer</span></dd>
+    </dl>
+    <details><summary>Default props</summary><pre>{
+  &quot;name&quot;: &quot;Jafar Olawale&quot;,
+  &quot;role&quot;: &quot;Your Property Padi&quot;,
+  &quot;cta&quot;: &quot;DM ME \&quot;PADI\&quot;&quot;,
+  &quot;sub&quot;: &quot;Lagos property, explained simply&quot;,
+  &quot;avatar&quot;: &quot;&quot;,
+  &quot;actions&quot;: [
+    &quot;FOLLOW&quot;,
+    &quot;SAVE&quot;,
+    &quot;SHARE&quot;
+  ]
+}</pre></details>
+  </div>
+</article>
+<article class="card" data-cat="Social proof &amp; CTA">
+  <div class="phone">
+    <video src="media/testimonial.mp4" poster="media/testimonial.jpg" muted loop playsinline preload="metadata"></video>
+         <button class="sound" title="Play with sound" aria-label="Play Testimonial with sound">♪</button>
+    <span class="layout">full</span>
+  </div>
+  <div class="meta">
+    <div class="cat">Social proof &amp; CTA</div>
+    <h2>Testimonial <code class="id">testimonial</code></h2>
+    <p>A glass review card: stars fill one by one, the quote reveals, then the reviewer (photo or monogram) with role and source.</p>
+    <dl>
+      <dt>Triggers</dt>
+      <dd><span class="chip trig" title="&quot;a client told me / said …&quot;, &quot;one of my tenants said …&quot;.">testimonial</span> <span class="note">&quot;a client told me / said …&quot;, &quot;one of my tenants said …&quot;.</span></dd>
+      <dt>Durations</dt>
+      <dd><span class="chip">short 3.5s</span> <span class="chip">medium 5s</span> <span class="chip">long 6.5s</span></dd>
+      <dt>Sound</dt>
+      <dd><span class="chip snd">whoosh_air</span> <span class="chip snd">tick</span> <span class="chip snd">glint</span></dd>
+    </dl>
+    <details><summary>Default props</summary><pre>{
+  &quot;quote&quot;: &quot;I made my money back in under three years. Best decision I've made.&quot;,
+  &quot;name&quot;: &quot;Adaeze O.&quot;,
+  &quot;role&quot;: &quot;Shortlet investor, Yaba&quot;,
+  &quot;rating&quot;: 5,
+  &quot;source&quot;: &quot;Client review&quot;,
+  &quot;avatar&quot;: &quot;&quot;
+}</pre></details>
+  </div>
+</article>
+<article class="card" data-cat="Social proof &amp; CTA">
+  <div class="phone">
+    <video src="media/clients-strip.mp4" poster="media/clients-strip.jpg" muted loop playsinline preload="metadata"></video>
+         <button class="sound" title="Play with sound" aria-label="Play Clients Strip with sound">♪</button>
+    <span class="layout">overlay · alpha</span>
+  </div>
+  <div class="meta">
+    <div class="cat">Social proof &amp; CTA</div>
+    <h2>Clients Strip <code class="id">clients-strip</code></h2>
+    <p>&quot;Worked with&quot; band: a small title and a slow drifting row of name chips in the free band above the face. Transparent; names are text, never fake logos.</p>
+    <dl>
+      <dt>Triggers</dt>
+      <dd><span class="chip trig" title="&quot;worked with / partnered with / featured on / as seen on&quot; followed by names.">clients</span> <span class="note">&quot;worked with / partnered with / featured on / as seen on&quot; followed by names.</span></dd>
+      <dt>Durations</dt>
+      <dd><span class="chip">short 2.5s</span> <span class="chip">medium 3.5s</span> <span class="chip">long 5s</span></dd>
+      <dt>Sound</dt>
+      <dd><span class="chip snd">whoosh_air</span> <span class="chip snd">shimmer</span></dd>
+    </dl>
+    <details><summary>Default props</summary><pre>{
+  &quot;title&quot;: &quot;WORKED WITH&quot;,
+  &quot;names&quot;: [
+    &quot;Hamlet&quot;,
+    &quot;Lagos Shortlets&quot;,
+    &quot;Yaba Estates&quot;,
+    &quot;Mainland Homes&quot;,
+    &quot;PadiSpace&quot;
+  ],
+  &quot;position&quot;: &quot;top&quot;
+}</pre></details>
+  </div>
+</article>
+<article class="card" data-cat="Mockups">
+  <div class="phone">
+    <video src="media/phone-mockup.mp4" poster="media/phone-mockup.jpg" muted loop playsinline preload="metadata"></video>
+         <button class="sound" title="Play with sound" aria-label="Play Phone Mockup with sound">♪</button>
+    <span class="layout">full</span>
+  </div>
+  <div class="meta">
+    <div class="cat">Mockups</div>
+    <h2>Phone Mockup <code class="id">phone-mockup</code></h2>
+    <p>A phone swings in from a 3D tilt and settles; its screen (any image under public/) scrolls slowly, with an optional tap ripple and caption.</p>
+    <dl>
+      <dt>Triggers</dt>
+      <dd><span class="chip trig" title="&quot;download / open / on the app&quot;, an app or product name with &quot;app&quot;.">app</span> <span class="note">&quot;download / open / on the app&quot;, an app or product name with &quot;app&quot;.</span></dd>
+      <dt>Durations</dt>
+      <dd><span class="chip">short 3.5s</span> <span class="chip">medium 5s</span> <span class="chip">long 7s</span></dd>
+      <dt>Sound</dt>
+      <dd><span class="chip snd">whoosh_deep</span> <span class="chip snd">glint</span> <span class="chip snd">tick</span></dd>
+    </dl>
+    <details><summary>Default props</summary><pre>{
+  &quot;screen&quot;: &quot;&quot;,
+  &quot;title&quot;: &quot;HAMLET APP&quot;,
+  &quot;caption&quot;: &quot;List your shortlet in minutes&quot;,
+  &quot;tap&quot;: {
+    &quot;x&quot;: 0.5,
+    &quot;y&quot;: 0.72
+  }
+}</pre></details>
+  </div>
+</article>
+<article class="card" data-cat="Mockups">
+  <div class="phone">
+    <video src="media/browser-mockup.mp4" poster="media/browser-mockup.jpg" muted loop playsinline preload="metadata"></video>
+         <button class="sound" title="Play with sound" aria-label="Play Browser Mockup with sound">♪</button>
+    <span class="layout">full</span>
+  </div>
+  <div class="meta">
+    <div class="cat">Mockups</div>
+    <h2>Browser Mockup <code class="id">browser-mockup</code></h2>
+    <p>A browser window rises in, the URL types into the address bar, then the page (any image under public/) loads and scrolls.</p>
+    <dl>
+      <dt>Triggers</dt>
+      <dd><span class="chip trig" title="&quot;website&quot;, &quot;dot com&quot;, &quot;link in bio&quot; with a brand or domain.">website</span> <span class="note">&quot;website&quot;, &quot;dot com&quot;, &quot;link in bio&quot; with a brand or domain.</span></dd>
+      <dt>Durations</dt>
+      <dd><span class="chip">short 3.5s</span> <span class="chip">medium 5s</span> <span class="chip">long 7s</span></dd>
+      <dt>Sound</dt>
+      <dd><span class="chip snd">whoosh_air</span> <span class="chip snd">tick</span> <span class="chip snd">glint</span></dd>
+    </dl>
+    <details><summary>Default props</summary><pre>{
+  &quot;url&quot;: &quot;hamlet.ng&quot;,
+  &quot;screen&quot;: &quot;&quot;,
+  &quot;title&quot;: &quot;&quot;
+}</pre></details>
+  </div>
+</article>
+<article class="card" data-cat="Tech">
+  <div class="phone">
+    <video src="media/code-block.mp4" poster="media/code-block.jpg" muted loop playsinline preload="metadata"></video>
+         <button class="sound" title="Play with sound" aria-label="Play Code Block with sound">♪</button>
+    <span class="layout">full</span>
+  </div>
+  <div class="meta">
+    <div class="cat">Tech</div>
+    <h2>Code Block <code class="id">code-block</code></h2>
+    <p>An editor/terminal window: lines type in with light syntax colouring and a blinking cursor, then an optional output line lands with a tick.</p>
+    <dl>
+      <dt>Triggers</dt>
+      <dd><span class="chip trig" title="&quot;script / code / query / terminal / function&quot; near a coding tool (Python, SQL, pandas…).">code</span> <span class="note">&quot;script / code / query / terminal / function&quot; near a coding tool (Python, SQL, pandas…).</span></dd>
+      <dt>Durations</dt>
+      <dd><span class="chip">short 3.5s</span> <span class="chip">medium 5s</span> <span class="chip">long 7s</span></dd>
+      <dt>Sound</dt>
+      <dd><span class="chip snd">whoosh_air</span> <span class="chip snd">tick</span> <span class="chip snd">glint</span></dd>
+    </dl>
+    <details><summary>Default props</summary><pre>{
+  &quot;file&quot;: &quot;clean_listings.py&quot;,
+  &quot;lines&quot;: [
+    &quot;import pandas as pd&quot;,
+    &quot;df = pd.read_csv(\&quot;listings.csv\&quot;)&quot;,
+    &quot;df = df.dropna(subset=[\&quot;price\&quot;])&quot;,
+    &quot;print(len(df), \&quot;clean rows\&quot;)&quot;
+  ],
+  &quot;output&quot;: &quot;10,000 clean rows&quot;
+}</pre></details>
+  </div>
+</article>
+<article class="card" data-cat="Tech">
+  <div class="phone">
+    <video src="media/pipeline.mp4" poster="media/pipeline.jpg" muted loop playsinline preload="metadata"></video>
+         <button class="sound" title="Play with sound" aria-label="Play Pipeline with sound">♪</button>
+    <span class="layout">full</span>
+  </div>
+  <div class="meta">
+    <div class="cat">Tech</div>
+    <h2>Pipeline <code class="id">pipeline</code></h2>
+    <p>3–5 stage nodes stacked top to bottom, linked by drawing arrows with data dots flowing through; each node lights on its spoken step.</p>
+    <dl>
+      <dt>Triggers</dt>
+      <dd><span class="chip trig" title="&quot;you X, then you Y, then Z&quot; chains (2+ &quot;then&quot; within ~15 s).">process</span> <span class="note">&quot;you X, then you Y, then Z&quot; chains (2+ &quot;then&quot; within ~15 s).</span></dd>
+      <dt>Durations</dt>
+      <dd><span class="chip">short 3.5s</span> <span class="chip">medium 5s</span> <span class="chip">long 7s</span></dd>
+      <dt>Sound</dt>
+      <dd><span class="chip snd">whoosh_deep</span> <span class="chip snd">tick</span> <span class="chip snd">sub_hit</span></dd>
+    </dl>
+    <details><summary>Default props</summary><pre>{
+  &quot;title&quot;: &quot;THE DATA PIPELINE&quot;,
+  &quot;steps&quot;: [
+    {
+      &quot;label&quot;: &quot;Collect&quot;,
+      &quot;sub&quot;: &quot;Scrape 10k listings&quot;
+    },
+    {
+      &quot;label&quot;: &quot;Clean&quot;,
+      &quot;sub&quot;: &quot;Python + pandas&quot;
+    },
+    {
+      &quot;label&quot;: &quot;Analyse&quot;,
+      &quot;sub&quot;: &quot;Price per sqm by area&quot;
+    },
+    {
+      &quot;label&quot;: &quot;Decide&quot;,
+      &quot;sub&quot;: &quot;Where to buy&quot;
+    }
+  ]
+}</pre></details>
+  </div>
+</article>
+<article class="card" data-cat="Tech">
+  <div class="phone">
+    <video src="media/matrix-2x2.mp4" poster="media/matrix-2x2.jpg" muted loop playsinline preload="metadata"></video>
+         <button class="sound" title="Play with sound" aria-label="Play 2×2 Matrix with sound">♪</button>
+    <span class="layout">full</span>
+  </div>
+  <div class="meta">
+    <div class="cat">Tech</div>
+    <h2>2×2 Matrix <code class="id">matrix-2x2</code></h2>
+    <p>Two axes draw in, four quadrants fade up with labels, then a glowing dot lands in the highlighted quadrant.</p>
+    <dl>
+      <dt>Triggers</dt>
+      <dd><span class="chip trig" title="Two &quot;high/low X&quot; pairs close together (&quot;high risk … low return&quot;).">matrix</span> <span class="note">Two &quot;high/low X&quot; pairs close together (&quot;high risk … low return&quot;).</span></dd>
+      <dt>Durations</dt>
+      <dd><span class="chip">short 3.5s</span> <span class="chip">medium 5s</span> <span class="chip">long 6.5s</span></dd>
+      <dt>Sound</dt>
+      <dd><span class="chip snd">whoosh_air</span> <span class="chip snd">tick</span> <span class="chip snd">sub_hit</span> <span class="chip snd">shimmer</span></dd>
+    </dl>
+    <details><summary>Default props</summary><pre>{
+  &quot;title&quot;: &quot;RISK VS RETURN&quot;,
+  &quot;xAxis&quot;: [
+    &quot;LOW RISK&quot;,
+    &quot;HIGH RISK&quot;
+  ],
+  &quot;yAxis&quot;: [
+    &quot;LOW RETURN&quot;,
+    &quot;HIGH RETURN&quot;
+  ],
+  &quot;quadrants&quot;: [
+    &quot;Shortlets&quot;,
+    &quot;Crypto&quot;,
+    &quot;Savings&quot;,
+    &quot;Land banking&quot;
+  ],
+  &quot;highlight&quot;: 0
+}</pre></details>
+  </div>
+</article>
+<article class="card" data-cat="Transitions">
+  <div class="phone">
+    <video src="media/light-sweep.mp4" poster="media/light-sweep.jpg" muted loop playsinline preload="metadata"></video>
+         <button class="sound" title="Play with sound" aria-label="Play Light Sweep with sound">♪</button>
+    <span class="layout">transition · alpha</span>
+  </div>
+  <div class="meta">
+    <div class="cat">Transitions</div>
+    <h2>Light Sweep <code class="id">light-sweep</code></h2>
+    <p>A soft band of warm light sweeps across the frame with a bloom flash at its centre. Put the cut on the middle frame. Transparent.</p>
+    <dl>
+      <dt>Triggers</dt>
+      <dd><span class="chip trig" title="Every cut between restructured blocks; cut lands on the middle frame.">block-change</span> <span class="note">Every cut between restructured blocks; cut lands on the middle frame.</span></dd>
+      <dt>Durations</dt>
+      <dd><span class="chip">short 0.5s</span> <span class="chip">medium 0.7s</span> <span class="chip">long 1s</span></dd>
+      <dt>Sound</dt>
+      <dd><span class="chip snd">whoosh_deep</span> <span class="chip snd">glint</span></dd>
+    </dl>
+    <details><summary>Default props</summary><pre>{
+  &quot;direction&quot;: &quot;right&quot;
+}</pre></details>
+  </div>
+</article>
+<article class="card" data-cat="Transitions">
+  <div class="phone">
+    <video src="media/zoom-burst.mp4" poster="media/zoom-burst.jpg" muted loop playsinline preload="metadata"></video>
+         <button class="sound" title="Play with sound" aria-label="Play Zoom Burst with sound">♪</button>
+    <span class="layout">transition · alpha</span>
+  </div>
+  <div class="meta">
+    <div class="cat">Transitions</div>
+    <h2>Zoom Burst <code class="id">zoom-burst</code></h2>
+    <p>Light streaks rush outward from the centre with an expanding ring and a white flash on the middle frame, like punching through the cut. Transparent.</p>
+    <dl>
+      <dt>Triggers</dt>
+      <dd><span class="chip trig" title="Rotates with the light sweep and shape reveal at block changes (--transitions mix).">block-change</span> <span class="note">Rotates with the light sweep and shape reveal at block changes (--transitions mix).</span></dd>
+      <dt>Durations</dt>
+      <dd><span class="chip">short 0.5s</span> <span class="chip">medium 0.7s</span> <span class="chip">long 1s</span></dd>
+      <dt>Sound</dt>
+      <dd><span class="chip snd">whoosh_air</span> <span class="chip snd">sub_hit</span></dd>
+    </dl>
+    <details><summary>Default props</summary><pre>{
+  &quot;streaks&quot;: 28
+}</pre></details>
+  </div>
+</article>
+<article class="card" data-cat="Transitions">
+  <div class="phone">
+    <video src="media/shape-reveal.mp4" poster="media/shape-reveal.jpg" muted loop playsinline preload="metadata"></video>
+         <button class="sound" title="Play with sound" aria-label="Play Shape Reveal with sound">♪</button>
+    <span class="layout">transition · alpha</span>
+  </div>
+  <div class="meta">
+    <div class="cat">Transitions</div>
+    <h2>Shape Reveal <code class="id">shape-reveal</code></h2>
+    <p>An accent circle (or diamond) swells to cover the frame on the middle frame, then a hole opens from the centre to reveal the next shot. Transparent.</p>
+    <dl>
+      <dt>Triggers</dt>
+      <dd><span class="chip trig" title="Rotates with the light sweep and zoom burst at block changes (--transitions mix).">block-change</span> <span class="note">Rotates with the light sweep and zoom burst at block changes (--transitions mix).</span></dd>
+      <dt>Durations</dt>
+      <dd><span class="chip">short 0.5s</span> <span class="chip">medium 0.8s</span> <span class="chip">long 1s</span></dd>
+      <dt>Sound</dt>
+      <dd><span class="chip snd">whoosh_deep</span> <span class="chip snd">glint</span></dd>
+    </dl>
+    <details><summary>Default props</summary><pre>{
+  &quot;shape&quot;: &quot;circle&quot;
+}</pre></details>
+  </div>
+</article>
+<article class="card" data-cat="Backgrounds">
+  <div class="phone">
+    <video src="media/backdrop.mp4" poster="media/backdrop.jpg" muted loop playsinline preload="metadata"></video>
+         <button class="sound" title="Play with sound" aria-label="Play Cinematic Backdrop with sound">♪</button>
+    <span class="layout">full</span>
+  </div>
+  <div class="meta">
+    <div class="cat">Backgrounds</div>
+    <h2>Cinematic Backdrop <code class="id">backdrop</code></h2>
+    <p>The shared background plate: deep gradient, two slow drifting accent glows, animated film grain and vignette. Every full-screen piece sits on it.</p>
+    <dl>
+      <dt>Triggers</dt>
+      <dd><span class="note">Manual / used inside other pieces</span></dd>
+      <dt>Durations</dt>
+      <dd><span class="chip">short 3s</span> <span class="chip">medium 5s</span> <span class="chip">long 10s</span></dd>
+      <dt>Sound</dt>
+      <dd><span class="note">silent</span></dd>
+    </dl>
+    <details><summary>Default props</summary><pre>{
+  &quot;headline&quot;: &quot;&quot;
+}</pre></details>
+  </div>
+</article>
+<article class="card" data-cat="Backgrounds">
+  <div class="phone">
+    <video src="media/grid-backdrop.mp4" poster="media/grid-backdrop.jpg" muted loop playsinline preload="metadata"></video>
+         <button class="sound" title="Play with sound" aria-label="Play Grid Backdrop with sound">♪</button>
+    <span class="layout">full</span>
+  </div>
+  <div class="meta">
+    <div class="cat">Backgrounds</div>
+    <h2>Grid Backdrop <code class="id">grid-backdrop</code></h2>
+    <p>Tech plate: a perspective grid floor drifting toward the camera under the accent glows. Use on any full-screen piece with plate=&quot;grid&quot;.</p>
+    <dl>
+      <dt>Triggers</dt>
+      <dd><span class="note">Manual / used inside other pieces</span></dd>
+      <dt>Durations</dt>
+      <dd><span class="chip">short 3s</span> <span class="chip">medium 5s</span> <span class="chip">long 10s</span></dd>
+      <dt>Sound</dt>
+      <dd><span class="note">silent</span></dd>
+    </dl>
+    <details><summary>Default props</summary><pre>{
+  &quot;headline&quot;: &quot;&quot;,
+  &quot;plate&quot;: &quot;grid&quot;
+}</pre></details>
+  </div>
+</article>
+<article class="card" data-cat="Backgrounds">
+  <div class="phone">
+    <video src="media/texture-backdrop.mp4" poster="media/texture-backdrop.jpg" muted loop playsinline preload="metadata"></video>
+         <button class="sound" title="Play with sound" aria-label="Play Texture Backdrop with sound">♪</button>
+    <span class="layout">full</span>
+  </div>
+  <div class="meta">
+    <div class="cat">Backgrounds</div>
+    <h2>Texture Backdrop <code class="id">texture-backdrop</code></h2>
+    <p>Warmer plate: brushed diagonal bands, heavier grain and a soft top light. Use on any full-screen piece with plate=&quot;texture&quot;.</p>
+    <dl>
+      <dt>Triggers</dt>
+      <dd><span class="note">Manual / used inside other pieces</span></dd>
+      <dt>Durations</dt>
+      <dd><span class="chip">short 3s</span> <span class="chip">medium 5s</span> <span class="chip">long 10s</span></dd>
+      <dt>Sound</dt>
+      <dd><span class="note">silent</span></dd>
+    </dl>
+    <details><summary>Default props</summary><pre>{
+  &quot;headline&quot;: &quot;&quot;,
+  &quot;plate&quot;: &quot;texture&quot;
+}</pre></details>
+  </div>
+</article></main>
+<footer>
+  Previews use the default <b>Noir Gold</b> theme on the backdrop; overlays and transitions export transparent.
+  Rebuild: <code>node scripts/render.mjs previews</code> then <code>node scripts/build-gallery.mjs</code>.
+</footer>
+<script>
+  const vids = [...document.querySelectorAll(".card video")];
+  document.querySelectorAll(".card").forEach((card) => {
+    const v = card.querySelector("video"); if (!v) return;
+    card.addEventListener("mouseenter", () => v.play().catch(() => {}));
+    card.addEventListener("mouseleave", () => { if (v.muted) { v.pause(); v.currentTime = 0; } });
+    const b = card.querySelector(".sound");
+    b.addEventListener("click", () => {
+      const on = v.muted;
+      vids.forEach((o) => { if (o !== v) { o.muted = true; o.closest(".card").querySelector(".sound").classList.remove("on"); } });
+      v.muted = !on; b.classList.toggle("on", on); v.currentTime = 0; v.play().catch(() => {});
+    });
+  });
+  document.querySelectorAll("nav button").forEach((btn) => btn.addEventListener("click", () => {
+    document.querySelectorAll("nav button").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+    const f = btn.dataset.f;
+    document.querySelectorAll(".card").forEach((c) => { c.hidden = f !== "*" && c.dataset.cat !== f; });
+  }));
+</script>
+</body>
+</html>

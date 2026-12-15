@@ -37,3 +37,16 @@ HyperFrames publishes agent skills through `npx hyperframes skills update` (core
 ## Dependency note
 
 Packages are installed and locked in `package-lock.json`. The install reported one high-severity advisory in the dependency tree; review with `npm audit` and upgrade deliberately before production use. Avoid `npm audit fix --force` without checking for breaking changes.
+
+## motion-library/
+
+A separate Remotion 4.0.548 project: 34 themeable 9:16 motion-graphics pieces with an auto-placer that
+drops them onto a transcript. See `motion-library/README.md` for the full piece list and commands.
+
+```bash
+cd motion-library && npm ci
+# Where Remotion's own Chrome can't be downloaded, point at any Chromium:
+BROWSER_EXECUTABLE=/path/to/chromium node scripts/render.mjs stills bar-chart
+node scripts/auto-place.mjs transcript.json --out cues.json
+node scripts/export-registry.mjs        # writes registry.json
+```
