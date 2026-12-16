@@ -40,7 +40,8 @@ Packages are installed and locked in `package-lock.json`. The install reported o
 
 ## motion-library/
 
-A separate Remotion 4.0.548 project: 34 themeable 9:16 motion-graphics pieces with an auto-placer that
+A separate Remotion 4.0.548 project: 35 themeable 9:16 motion-graphics pieces (dark, plus the light `jafar-light`
+and `paper` looks) with an auto-placer that
 drops them onto a transcript. See `motion-library/README.md` for the full piece list and commands.
 
 ```bash
@@ -49,4 +50,15 @@ cd motion-library && npm ci
 BROWSER_EXECUTABLE=/path/to/chromium node scripts/render.mjs stills bar-chart
 node scripts/auto-place.mjs transcript.json --out cues.json
 node scripts/export-registry.mjs        # writes registry.json
+```
+
+## cover-generator/
+
+Branded 9:16 covers (Reels / TikTok / Shorts) and 16:9 YouTube thumbnails from one video frame: person cut-out
+(MediaPipe), dark or light looks chosen per video, and a check that everything stays inside the profile-grid crop. See
+`cover-generator/README.md`.
+
+```bash
+cd cover-generator && pip install -r requirements.txt
+python cover.py --video talk.mp4 --at 31.5 --text "99% AFTER 50" --look auto
 ```

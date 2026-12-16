@@ -174,7 +174,7 @@ export type BrowserMockupProps = { url: string; screen?: string; title?: string 
 export type CodeBlockProps = { file?: string; lines: string[]; output?: string };
 export type PipelineProps = { title?: string; steps: { label: string; sub?: string }[] };
 export type MatrixProps = { title?: string; xAxis: [string, string]; yAxis: [string, string]; quadrants: [string, string, string, string]; highlight?: number };
-export type EndCardProps = { name: string; role?: string; cta: string; sub?: string; avatar?: string; actions?: string[] };
+export type EndCardProps = { name: string; role?: string; cta: string; sub?: string; avatar?: string; actions?: string[]; handle?: string };
 
 // ---------------------------------------------------------------- the pieces
 

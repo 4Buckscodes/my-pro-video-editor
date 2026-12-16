@@ -25,6 +25,8 @@
   nav button { font: 13px MXBold, sans-serif; letter-spacing:.04em; color:var(--muted); background:transparent; border:1px solid var(--edge);
                border-radius:999px; padding:8px 16px; cursor:pointer; }
   nav button[aria-pressed=true] { color:#0b0b0b; background:var(--gold); border-color:var(--gold); }
+  nav .looks { display:flex; gap:8px; margin-top:10px; }
+  nav .look-btn[aria-pressed=true] { background:#F3EEE3; border-color:#F3EEE3; }
   main { max-width:1320px; margin:0 auto; padding:32px; display:grid; grid-template-columns:repeat(auto-fill, minmax(600px, 1fr)); gap:28px; }
   .card { display:grid; grid-template-columns:220px 1fr; gap:24px; background:linear-gradient(160deg, rgba(255,255,255,.04), rgba(255,255,255,.01));
           border:1px solid var(--edge); border-radius:22px; padding:18px; }
@@ -66,14 +68,16 @@
     <li><b>8</b>synthesized sounds</li>
     <li><b>1080×1920</b>30 fps</li>
   </ul>
-  <div class="themes"><div class="theme"><i><span style="background:#06070B"></span><span style="background:#12141C"></span><span style="background:#E3B865"></span><span style="background:#8FA8FF"></span></i>&nbsp;&nbsp;Noir Gold <code class="id">theme="noir"</code></div><div class="theme"><i><span style="background:#070D1A"></span><span style="background:#14233F"></span><span style="background:#FFB400"></span><span style="background:#22D47B"></span></i>&nbsp;&nbsp;Jafar Navy <code class="id">theme="jafar"</code></div><div class="theme"><i><span style="background:#05060A"></span><span style="background:#0E1422"></span><span style="background:#4FD8FF"></span><span style="background:#A47BFF"></span></i>&nbsp;&nbsp;Electric <code class="id">theme="electric"</code></div></div>
+  <div class="themes"><div class="theme"><i><span style="background:#06070B"></span><span style="background:#12141C"></span><span style="background:#E3B865"></span><span style="background:#8FA8FF"></span></i>&nbsp;&nbsp;Noir Gold <code class="id">theme="noir"</code></div><div class="theme"><i><span style="background:#070D1A"></span><span style="background:#14233F"></span><span style="background:#FFB400"></span><span style="background:#22D47B"></span></i>&nbsp;&nbsp;Jafar Navy <code class="id">theme="jafar"</code></div><div class="theme"><i><span style="background:#05060A"></span><span style="background:#0E1422"></span><span style="background:#4FD8FF"></span><span style="background:#A47BFF"></span></i>&nbsp;&nbsp;Electric <code class="id">theme="electric"</code></div><div class="theme"><i><span style="background:#EFE9DD"></span><span style="background:#FBF8F2"></span><span style="background:#B87A00"></span><span style="background:#138A50"></span></i>&nbsp;&nbsp;Jafar Light <code class="id">theme="jafar-light"</code></div><div class="theme"><i><span style="background:#EEE6D6"></span><span style="background:#F7F1E5"></span><span style="background:#9B1B1E"></span><span style="background:#16130F"></span></i>&nbsp;&nbsp;Paper <code class="id">theme="paper"</code></div></div>
 </header>
 <nav aria-label="Filter by category"><div>
-  <button aria-pressed="true" data-f="*">All</button>
-  <button aria-pressed="false" data-f="Kinetic text">Kinetic text</button><button aria-pressed="false" data-f="Data &amp; charts">Data &amp; charts</button><button aria-pressed="false" data-f="Cutaways">Cutaways</button><button aria-pressed="false" data-f="Overlays">Overlays</button><button aria-pressed="false" data-f="Real estate">Real estate</button><button aria-pressed="false" data-f="Social proof &amp; CTA">Social proof &amp; CTA</button><button aria-pressed="false" data-f="Mockups">Mockups</button><button aria-pressed="false" data-f="Tech">Tech</button><button aria-pressed="false" data-f="Transitions">Transitions</button><button aria-pressed="false" data-f="Backgrounds">Backgrounds</button>
+  <button class="cat-btn" aria-pressed="true" data-f="*">All</button>
+  <button class="cat-btn" aria-pressed="false" data-f="Kinetic text">Kinetic text</button><button class="cat-btn" aria-pressed="false" data-f="Data &amp; charts">Data &amp; charts</button><button class="cat-btn" aria-pressed="false" data-f="Cutaways">Cutaways</button><button class="cat-btn" aria-pressed="false" data-f="Overlays">Overlays</button><button class="cat-btn" aria-pressed="false" data-f="Real estate">Real estate</button><button class="cat-btn" aria-pressed="false" data-f="Social proof &amp; CTA">Social proof &amp; CTA</button><button class="cat-btn" aria-pressed="false" data-f="Mockups">Mockups</button><button class="cat-btn" aria-pressed="false" data-f="Tech">Tech</button><button class="cat-btn" aria-pressed="false" data-f="Transitions">Transitions</button><button class="cat-btn" aria-pressed="false" data-f="Backgrounds">Backgrounds</button>
+</div><div class="looks" aria-label="Look">
+  <button class="look-btn" aria-pressed="true" data-look="">Dark</button><button class="look-btn" aria-pressed="false" data-look="jafar-light">Jafar Light</button><button class="look-btn" aria-pressed="false" data-look="paper">Paper</button>
 </div></nav>
 <main>
-<article class="card" data-cat="Kinetic text">
+<article class="card" data-cat="Kinetic text" data-id="hook-title" data-looks="jafar-light paper">
   <div class="phone">
     <video src="media/hook-title.mp4" poster="media/hook-title.jpg" muted loop playsinline preload="metadata"></video>
          <button class="sound" title="Play with sound" aria-label="Play Hook Title with sound">♪</button>
@@ -102,7 +106,7 @@
 }</pre></details>
   </div>
 </article>
-<article class="card" data-cat="Kinetic text">
+<article class="card" data-cat="Kinetic text" data-id="big-statement" data-looks="jafar-light paper">
   <div class="phone">
     <video src="media/big-statement.mp4" poster="media/big-statement.jpg" muted loop playsinline preload="metadata"></video>
          <button class="sound" title="Play with sound" aria-label="Play Big Statement with sound">♪</button>
@@ -134,7 +138,7 @@
 }</pre></details>
   </div>
 </article>
-<article class="card" data-cat="Kinetic text">
+<article class="card" data-cat="Kinetic text" data-id="big-words" data-looks="jafar-light paper">
   <div class="phone">
     <video src="media/big-words.mp4" poster="media/big-words.jpg" muted loop playsinline preload="metadata"></video>
          <button class="sound" title="Play with sound" aria-label="Play Big Words with sound">♪</button>
@@ -164,7 +168,7 @@
 }</pre></details>
   </div>
 </article>
-<article class="card" data-cat="Kinetic text">
+<article class="card" data-cat="Kinetic text" data-id="quote-card" data-looks="jafar-light paper">
   <div class="phone">
     <video src="media/quote-card.mp4" poster="media/quote-card.jpg" muted loop playsinline preload="metadata"></video>
          <button class="sound" title="Play with sound" aria-label="Play Quote Card with sound">♪</button>
@@ -193,7 +197,7 @@
 }</pre></details>
   </div>
 </article>
-<article class="card" data-cat="Data &amp; charts">
+<article class="card" data-cat="Data &amp; charts" data-id="stat-counter" data-looks="jafar-light paper">
   <div class="phone">
     <video src="media/stat-counter.mp4" poster="media/stat-counter.jpg" muted loop playsinline preload="metadata"></video>
          <button class="sound" title="Play with sound" aria-label="Play Stat Counter with sound">♪</button>
@@ -221,7 +225,7 @@
 }</pre></details>
   </div>
 </article>
-<article class="card" data-cat="Data &amp; charts">
+<article class="card" data-cat="Data &amp; charts" data-id="percent-ring" data-looks="jafar-light paper">
   <div class="phone">
     <video src="media/percent-ring.mp4" poster="media/percent-ring.jpg" muted loop playsinline preload="metadata"></video>
          <button class="sound" title="Play with sound" aria-label="Play Percent Ring with sound">♪</button>
@@ -246,7 +250,7 @@
 }</pre></details>
   </div>
 </article>
-<article class="card" data-cat="Data &amp; charts">
+<article class="card" data-cat="Data &amp; charts" data-id="bar-chart" data-looks="jafar-light paper">
   <div class="phone">
     <video src="media/bar-chart.mp4" poster="media/bar-chart.jpg" muted loop playsinline preload="metadata"></video>
          <button class="sound" title="Play with sound" aria-label="Play Bar Chart with sound">♪</button>
@@ -290,7 +294,7 @@
 }</pre></details>
   </div>
 </article>
-<article class="card" data-cat="Data &amp; charts">
+<article class="card" data-cat="Data &amp; charts" data-id="line-chart" data-looks="jafar-light paper">
   <div class="phone">
     <video src="media/line-chart.mp4" poster="media/line-chart.jpg" muted loop playsinline preload="metadata"></video>
          <button class="sound" title="Play with sound" aria-label="Play Line Chart with sound">♪</button>
@@ -337,7 +341,7 @@
 }</pre></details>
   </div>
 </article>
-<article class="card" data-cat="Data &amp; charts">
+<article class="card" data-cat="Data &amp; charts" data-id="kpi-row" data-looks="jafar-light paper">
   <div class="phone">
     <video src="media/kpi-row.mp4" poster="media/kpi-row.jpg" muted loop playsinline preload="metadata"></video>
          <button class="sound" title="Play with sound" aria-label="Play KPI Row with sound">♪</button>
@@ -380,7 +384,7 @@
 }</pre></details>
   </div>
 </article>
-<article class="card" data-cat="Data &amp; charts">
+<article class="card" data-cat="Data &amp; charts" data-id="timeline" data-looks="jafar-light paper">
   <div class="phone">
     <video src="media/timeline.mp4" poster="media/timeline.jpg" muted loop playsinline preload="metadata"></video>
          <button class="sound" title="Play with sound" aria-label="Play Timeline with sound">♪</button>
@@ -418,7 +422,7 @@
 }</pre></details>
   </div>
 </article>
-<article class="card" data-cat="Cutaways">
+<article class="card" data-cat="Cutaways" data-id="steps-list" data-looks="jafar-light paper">
   <div class="phone">
     <video src="media/steps-list.mp4" poster="media/steps-list.jpg" muted loop playsinline preload="metadata"></video>
          <button class="sound" title="Play with sound" aria-label="Play Steps List with sound">♪</button>
@@ -446,7 +450,7 @@
 }</pre></details>
   </div>
 </article>
-<article class="card" data-cat="Cutaways">
+<article class="card" data-cat="Cutaways" data-id="comparison" data-looks="jafar-light paper">
   <div class="phone">
     <video src="media/comparison.mp4" poster="media/comparison.jpg" muted loop playsinline preload="metadata"></video>
          <button class="sound" title="Play with sound" aria-label="Play Comparison with sound">♪</button>
@@ -486,7 +490,7 @@
 }</pre></details>
   </div>
 </article>
-<article class="card" data-cat="Cutaways">
+<article class="card" data-cat="Cutaways" data-id="before-after" data-looks="jafar-light paper">
   <div class="phone">
     <video src="media/before-after.mp4" poster="media/before-after.jpg" muted loop playsinline preload="metadata"></video>
          <button class="sound" title="Play with sound" aria-label="Play Before / After with sound">♪</button>
@@ -519,7 +523,7 @@
 }</pre></details>
   </div>
 </article>
-<article class="card" data-cat="Cutaways">
+<article class="card" data-cat="Cutaways" data-id="flywheel" data-looks="jafar-light paper">
   <div class="phone">
     <video src="media/flywheel.mp4" poster="media/flywheel.jpg" muted loop playsinline preload="metadata"></video>
          <button class="sound" title="Play with sound" aria-label="Play Flywheel with sound">♪</button>
@@ -549,7 +553,7 @@
 }</pre></details>
   </div>
 </article>
-<article class="card" data-cat="Overlays">
+<article class="card" data-cat="Overlays" data-id="tool-card" data-looks="jafar-light paper">
   <div class="phone">
     <video src="media/tool-card.mp4" poster="media/tool-card.jpg" muted loop playsinline preload="metadata"></video>
          <button class="sound" title="Play with sound" aria-label="Play Tool Card with sound">♪</button>
@@ -575,7 +579,7 @@
 }</pre></details>
   </div>
 </article>
-<article class="card" data-cat="Overlays">
+<article class="card" data-cat="Overlays" data-id="lower-third" data-looks="jafar-light paper">
   <div class="phone">
     <video src="media/lower-third.mp4" poster="media/lower-third.jpg" muted loop playsinline preload="metadata"></video>
          <button class="sound" title="Play with sound" aria-label="Play Lower Third with sound">♪</button>
@@ -599,7 +603,7 @@
 }</pre></details>
   </div>
 </article>
-<article class="card" data-cat="Overlays">
+<article class="card" data-cat="Overlays" data-id="pip-card" data-looks="jafar-light paper">
   <div class="phone">
     <video src="media/pip-card.mp4" poster="media/pip-card.jpg" muted loop playsinline preload="metadata"></video>
          <button class="sound" title="Play with sound" aria-label="Play PiP Talking Head with sound">♪</button>
@@ -626,7 +630,7 @@
 }</pre></details>
   </div>
 </article>
-<article class="card" data-cat="Overlays">
+<article class="card" data-cat="Overlays" data-id="callout" data-looks="jafar-light paper">
   <div class="phone">
     <video src="media/callout.mp4" poster="media/callout.jpg" muted loop playsinline preload="metadata"></video>
          <button class="sound" title="Play with sound" aria-label="Play Callout with sound">♪</button>
@@ -652,7 +656,7 @@
 }</pre></details>
   </div>
 </article>
-<article class="card" data-cat="Real estate">
+<article class="card" data-cat="Real estate" data-id="listing-card" data-looks="jafar-light paper">
   <div class="phone">
     <video src="media/listing-card.mp4" poster="media/listing-card.jpg" muted loop playsinline preload="metadata"></video>
          <button class="sound" title="Play with sound" aria-label="Play Listing Card with sound">♪</button>
@@ -685,7 +689,7 @@
 }</pre></details>
   </div>
 </article>
-<article class="card" data-cat="Real estate">
+<article class="card" data-cat="Real estate" data-id="market-stats" data-looks="jafar-light paper">
   <div class="phone">
     <video src="media/market-stats.mp4" poster="media/market-stats.jpg" muted loop playsinline preload="metadata"></video>
          <button class="sound" title="Play with sound" aria-label="Play Market Stats with sound">♪</button>
@@ -725,7 +729,7 @@
 }</pre></details>
   </div>
 </article>
-<article class="card" data-cat="Real estate">
+<article class="card" data-cat="Real estate" data-id="map-callout" data-looks="jafar-light paper">
   <div class="phone">
     <video src="media/map-callout.mp4" poster="media/map-callout.jpg" muted loop playsinline preload="metadata"></video>
          <button class="sound" title="Play with sound" aria-label="Play Map Callout with sound">♪</button>
@@ -763,7 +767,7 @@
 }</pre></details>
   </div>
 </article>
-<article class="card" data-cat="Social proof &amp; CTA">
+<article class="card" data-cat="Social proof &amp; CTA" data-id="end-card" data-looks="jafar-light paper">
   <div class="phone">
     <video src="media/end-card.mp4" poster="media/end-card.jpg" muted loop playsinline preload="metadata"></video>
          <button class="sound" title="Play with sound" aria-label="Play End Card with sound">♪</button>
@@ -795,7 +799,7 @@
 }</pre></details>
   </div>
 </article>
-<article class="card" data-cat="Social proof &amp; CTA">
+<article class="card" data-cat="Social proof &amp; CTA" data-id="testimonial" data-looks="jafar-light paper">
   <div class="phone">
     <video src="media/testimonial.mp4" poster="media/testimonial.jpg" muted loop playsinline preload="metadata"></video>
          <button class="sound" title="Play with sound" aria-label="Play Testimonial with sound">♪</button>
@@ -823,7 +827,7 @@
 }</pre></details>
   </div>
 </article>
-<article class="card" data-cat="Social proof &amp; CTA">
+<article class="card" data-cat="Social proof &amp; CTA" data-id="clients-strip" data-looks="jafar-light paper">
   <div class="phone">
     <video src="media/clients-strip.mp4" poster="media/clients-strip.jpg" muted loop playsinline preload="metadata"></video>
          <button class="sound" title="Play with sound" aria-label="Play Clients Strip with sound">♪</button>
@@ -854,7 +858,7 @@
 }</pre></details>
   </div>
 </article>
-<article class="card" data-cat="Mockups">
+<article class="card" data-cat="Mockups" data-id="phone-mockup" data-looks="jafar-light paper">
   <div class="phone">
     <video src="media/phone-mockup.mp4" poster="media/phone-mockup.jpg" muted loop playsinline preload="metadata"></video>
          <button class="sound" title="Play with sound" aria-label="Play Phone Mockup with sound">♪</button>
@@ -883,7 +887,7 @@
 }</pre></details>
   </div>
 </article>
-<article class="card" data-cat="Mockups">
+<article class="card" data-cat="Mockups" data-id="browser-mockup" data-looks="jafar-light paper">
   <div class="phone">
     <video src="media/browser-mockup.mp4" poster="media/browser-mockup.jpg" muted loop playsinline preload="metadata"></video>
          <button class="sound" title="Play with sound" aria-label="Play Browser Mockup with sound">♪</button>
@@ -908,7 +912,7 @@
 }</pre></details>
   </div>
 </article>
-<article class="card" data-cat="Tech">
+<article class="card" data-cat="Tech" data-id="code-block" data-looks="jafar-light paper">
   <div class="phone">
     <video src="media/code-block.mp4" poster="media/code-block.jpg" muted loop playsinline preload="metadata"></video>
          <button class="sound" title="Play with sound" aria-label="Play Code Block with sound">♪</button>
@@ -938,7 +942,7 @@
 }</pre></details>
   </div>
 </article>
-<article class="card" data-cat="Tech">
+<article class="card" data-cat="Tech" data-id="pipeline" data-looks="jafar-light paper">
   <div class="phone">
     <video src="media/pipeline.mp4" poster="media/pipeline.jpg" muted loop playsinline preload="metadata"></video>
          <button class="sound" title="Play with sound" aria-label="Play Pipeline with sound">♪</button>
@@ -979,7 +983,7 @@
 }</pre></details>
   </div>
 </article>
-<article class="card" data-cat="Tech">
+<article class="card" data-cat="Tech" data-id="matrix-2x2" data-looks="jafar-light paper">
   <div class="phone">
     <video src="media/matrix-2x2.mp4" poster="media/matrix-2x2.jpg" muted loop playsinline preload="metadata"></video>
          <button class="sound" title="Play with sound" aria-label="Play 2×2 Matrix with sound">♪</button>
@@ -1017,7 +1021,7 @@
 }</pre></details>
   </div>
 </article>
-<article class="card" data-cat="Transitions">
+<article class="card" data-cat="Transitions" data-id="light-sweep" data-looks="jafar-light paper">
   <div class="phone">
     <video src="media/light-sweep.mp4" poster="media/light-sweep.jpg" muted loop playsinline preload="metadata"></video>
          <button class="sound" title="Play with sound" aria-label="Play Light Sweep with sound">♪</button>
@@ -1040,7 +1044,7 @@
 }</pre></details>
   </div>
 </article>
-<article class="card" data-cat="Transitions">
+<article class="card" data-cat="Transitions" data-id="zoom-burst" data-looks="jafar-light paper">
   <div class="phone">
     <video src="media/zoom-burst.mp4" poster="media/zoom-burst.jpg" muted loop playsinline preload="metadata"></video>
          <button class="sound" title="Play with sound" aria-label="Play Zoom Burst with sound">♪</button>
@@ -1063,7 +1067,7 @@
 }</pre></details>
   </div>
 </article>
-<article class="card" data-cat="Transitions">
+<article class="card" data-cat="Transitions" data-id="shape-reveal" data-looks="jafar-light paper">
   <div class="phone">
     <video src="media/shape-reveal.mp4" poster="media/shape-reveal.jpg" muted loop playsinline preload="metadata"></video>
          <button class="sound" title="Play with sound" aria-label="Play Shape Reveal with sound">♪</button>
@@ -1086,7 +1090,7 @@
 }</pre></details>
   </div>
 </article>
-<article class="card" data-cat="Backgrounds">
+<article class="card" data-cat="Backgrounds" data-id="backdrop" data-looks="jafar-light paper">
   <div class="phone">
     <video src="media/backdrop.mp4" poster="media/backdrop.jpg" muted loop playsinline preload="metadata"></video>
          <button class="sound" title="Play with sound" aria-label="Play Cinematic Backdrop with sound">♪</button>
@@ -1109,7 +1113,7 @@
 }</pre></details>
   </div>
 </article>
-<article class="card" data-cat="Backgrounds">
+<article class="card" data-cat="Backgrounds" data-id="grid-backdrop" data-looks="jafar-light paper">
   <div class="phone">
     <video src="media/grid-backdrop.mp4" poster="media/grid-backdrop.jpg" muted loop playsinline preload="metadata"></video>
          <button class="sound" title="Play with sound" aria-label="Play Grid Backdrop with sound">♪</button>
@@ -1133,7 +1137,7 @@
 }</pre></details>
   </div>
 </article>
-<article class="card" data-cat="Backgrounds">
+<article class="card" data-cat="Backgrounds" data-id="texture-backdrop" data-looks="jafar-light paper">
   <div class="phone">
     <video src="media/texture-backdrop.mp4" poster="media/texture-backdrop.jpg" muted loop playsinline preload="metadata"></video>
          <button class="sound" title="Play with sound" aria-label="Play Texture Backdrop with sound">♪</button>
@@ -1158,8 +1162,9 @@
   </div>
 </article></main>
 <footer>
-  Previews use the default <b>Noir Gold</b> theme on the backdrop; overlays and transitions export transparent.
-  Rebuild: <code>node scripts/render.mjs previews</code> then <code>node scripts/build-gallery.mjs</code>.
+  Dark previews use the default <b>Noir Gold</b> theme; the Jafar Light / Paper switch shows the light themes
+  (<code>theme="jafar-light"</code> / <code>theme="paper"</code>). Overlays and transitions export transparent.
+  Rebuild: <code>node scripts/render.mjs previews [--theme jafar-light|paper]</code> then <code>node scripts/build-gallery.mjs</code>.
 </footer>
 <script>
   const vids = [...document.querySelectorAll(".card video")];
@@ -1174,10 +1179,22 @@
       v.muted = !on; b.classList.toggle("on", on); v.currentTime = 0; v.play().catch(() => {});
     });
   });
-  document.querySelectorAll("nav button").forEach((btn) => btn.addEventListener("click", () => {
-    document.querySelectorAll("nav button").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+  document.querySelectorAll(".cat-btn").forEach((btn) => btn.addEventListener("click", () => {
+    document.querySelectorAll(".cat-btn").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
     const f = btn.dataset.f;
     document.querySelectorAll(".card").forEach((c) => { c.hidden = f !== "*" && c.dataset.cat !== f; });
+  }));
+  // look switch: swap each preview to <id>--<look>.mp4 when that look was rendered, else keep the dark one
+  document.querySelectorAll(".look-btn").forEach((btn) => btn.addEventListener("click", () => {
+    document.querySelectorAll(".look-btn").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+    const look = btn.dataset.look;
+    document.body.dataset.look = look || "dark";
+    document.querySelectorAll(".card").forEach((c) => {
+      const v = c.querySelector("video"); if (!v) return;
+      const has = look && c.dataset.looks.split(" ").includes(look);
+      const base = "media/" + c.dataset.id + (has ? "--" + look : "");
+      v.src = base + ".mp4"; v.poster = base + ".jpg"; v.load();
+    });
   }));
 </script>
 </body>

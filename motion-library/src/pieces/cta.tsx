@@ -110,7 +110,7 @@ export const Callout = definePiece(callout, CalloutScene);
 
 // ---------------------------------------------------------------- End Card
 
-const EndCardScene: React.FC<EndCardProps & { beats?: number[] }> = ({ name, role, cta, sub, avatar, actions = [], beats }) => {
+const EndCardScene: React.FC<EndCardProps & { beats?: number[] }> = ({ name, role, cta, sub, avatar, actions = [], handle, beats }) => {
   const t = useTheme();
   const frame = useCurrentFrame();
   const { durationInFrames: total } = useVideoConfig();
@@ -124,6 +124,7 @@ const EndCardScene: React.FC<EndCardProps & { beats?: number[] }> = ({ name, rol
   const initials = name.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
   const ctaSize = fitSize(cta.length, SAFE_W - 200, 64, 0.8);
   const D = 300;
+  const hd = prog(frame, b[1] + 12, 16);
 
   return (
     <SafeArea style={{ gap: 0 }}>
@@ -193,6 +194,25 @@ const EndCardScene: React.FC<EndCardProps & { beats?: number[] }> = ({ name, rol
           }}
         />
       </div>
+      {handle ? (
+        <div
+          style={{
+            marginTop: 28,
+            display: "flex",
+            alignItems: "center",
+            gap: 14,
+            fontFamily: t.fonts.body,
+            fontSize: 42,
+            letterSpacing: 1,
+            color: t.colors.text,
+            opacity: hd,
+            transform: `translateY(${(1 - hd) * 14}px)`,
+          }}
+        >
+          <span style={{ width: 10, height: 10, borderRadius: 999, background: t.colors.accent, boxShadow: `0 0 16px ${alpha(t.colors.accent, 0.8)}` }} />
+          {handle}
+        </div>
+      ) : null}
       {sub ? (
         <div style={{ marginTop: 30, fontFamily: t.fonts.body, fontSize: 32, color: t.colors.muted, textAlign: "center", opacity: prog(frame, b[1] + 10, 18) }}>
           {sub}

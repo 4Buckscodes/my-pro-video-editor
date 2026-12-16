@@ -60,7 +60,12 @@ names, captions, CTA). Polish them before rendering. Still to build: see "Roadma
 ## Shared system (`src/system`)
 
 - **Themes** (`theme.tsx`): `noir` (default), `jafar` (studio navy/gold/green, in Jafar's font system: Space Grotesk
-  display, Manrope body, Playfair Display italic `serif` for the quote card), `electric` (tech/AI).
+  display, Manrope body, Playfair Display italic `serif` for the quote card), `electric` (tech/AI), and two **light** looks
+  (`mode: "light"`): `jafar-light` (brand on warm off-white, navy ink, deep gold, green) and `paper` (editorial cream,
+  near-black ink, deep red). In light mode the shared Glass card becomes a solid paper card with a soft short shadow, the
+  backdrop becomes a warm paper plate (faint tint, fine grain, warm vignette) and glows drop out. Big words stay white
+  (they sit over footage); the code block stays dark. Gallery: switch Dark / Jafar Light / Paper at the top.
+  Previews per look: `node scripts/render.mjs previews --theme jafar-light` (writes `<id>--jafar-light.mp4`).
   Pass `theme="electric"` or an override object, e.g. `{ "base": "noir", "colors": { "accent": "#C9A7FF" } }`.
   Pieces never hard-code colours, so a client brand is one prop.
 - **Motion** (`motion.ts`): smooth and weighty. Expo ease-outs, blur-in reveals, ~20-frame settles, ~14-frame exits.

@@ -119,6 +119,19 @@ export const Backdrop: React.FC<{ plate?: "glow" | "grid" | "texture" }> = ({ pl
   const s = frame / 30;
   const g1 = { x: 30 + Math.sin(s * 0.35) * 12, y: 28 + Math.cos(s * 0.28) * 8 };
   const g2 = { x: 72 + Math.cos(s * 0.3) * 10, y: 70 + Math.sin(s * 0.33) * 8 };
+  if (t.mode === "light") {
+    // paper plate: warm off-white with a soft top light, faint drifting tint, fine grain and a gentle warm vignette
+    return (
+      <AbsoluteFill style={{ background: `radial-gradient(120% 85% at 50% 28%, ${t.colors.bg2} 0%, ${t.colors.bg} 78%)` }}>
+        <AbsoluteFill style={{ background: `radial-gradient(40% 24% at ${g1.x}% ${g1.y}%, ${alpha(t.colors.accent, 0.07)} 0%, transparent 100%)`, filter: "blur(40px)" }} />
+        <AbsoluteFill style={{ background: `radial-gradient(38% 22% at ${g2.x}% ${g2.y}%, ${alpha(t.colors.accent2, 0.06)} 0%, transparent 100%)`, filter: "blur(50px)" }} />
+        {plate === "grid" ? <GridFloor /> : null}
+        {plate === "texture" ? <TextureBands /> : null}
+        <Grain strength={plate === "texture" ? Math.min(1, t.grain * 1.6) : t.grain} />
+        <AbsoluteFill style={{ background: `radial-gradient(95% 75% at 50% 45%, transparent 55%, rgba(80,60,30,${t.vignette}) 100%)` }} />
+      </AbsoluteFill>
+    );
+  }
   return (
     <AbsoluteFill style={{ background: `radial-gradient(120% 80% at 50% 30%, ${t.colors.bg2} 0%, ${t.colors.bg} 70%)` }}>
       <AbsoluteFill
@@ -161,16 +174,22 @@ export const Glass: React.FC<{ children: React.ReactNode; style?: React.CSSPrope
   glow = 0,
 }) => {
   const t = useTheme();
+  const light = t.mode === "light";
   return (
     <div
       style={{
         position: "relative",
         borderRadius: t.radius,
-        background: `linear-gradient(160deg, rgba(255,255,255,0.10) 0%, ${t.colors.surface} 40%, rgba(255,255,255,0.03) 100%)`,
-        border: `1.5px solid ${glow > 0 ? alpha(t.colors.accent, mix(0.2, 0.8, glow)) : t.colors.edge}`,
-        boxShadow: `0 40px 90px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.18)${
-          glow > 0 ? `, 0 0 ${60 * glow}px ${alpha(t.colors.accent, 0.35 * glow)}` : ""
-        }`,
+        // light: a solid paper card with a soft, short shadow (glass and heavy black shadows look dirty on white)
+        background: light
+          ? `linear-gradient(170deg, #FFFFFF 0%, ${t.colors.surface} 100%)`
+          : `linear-gradient(160deg, rgba(255,255,255,0.10) 0%, ${t.colors.surface} 40%, rgba(255,255,255,0.03) 100%)`,
+        border: `1.5px solid ${glow > 0 ? alpha(t.colors.accent, mix(light ? 0.35 : 0.2, 0.8, glow)) : t.colors.edge}`,
+        boxShadow: light
+          ? `0 18px 40px rgba(30,24,12,0.10), 0 2px 6px rgba(30,24,12,0.06)${glow > 0 ? `, 0 0 0 ${3 * glow}px ${alpha(t.colors.accent, 0.18 * glow)}` : ""}`
+          : `0 40px 90px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.18)${
+              glow > 0 ? `, 0 0 ${60 * glow}px ${alpha(t.colors.accent, 0.35 * glow)}` : ""
+            }`,
         backdropFilter: "blur(24px)",
         overflow: "hidden",
         ...style,

@@ -2,8 +2,8 @@
 /**
  * Bundle once, render many.
  *
- *   node scripts/render.mjs stills   [ids...] [--out dir] [--at 0.2,0.5,0.8] [--safe]
- *   node scripts/render.mjs previews [ids...] [--out dir] [--scale 0.5]     MP4 (H.264 + SFX) per piece
+ *   node scripts/render.mjs stills   [ids...] [--out dir] [--at 0.2,0.5,0.8] [--safe] [--theme jafar-light]
+ *   node scripts/render.mjs previews [ids...] [--out dir] [--scale 0.5] [--theme paper]   MP4 (H.264 + SFX) per piece
  *   node scripts/render.mjs alpha    <id> --props file.json --out file.mov  ProRes 4444 with alpha
  *   node scripts/render.mjs cues     <cues.json> --out dir [--resume]       render every cue from auto-place (alpha .mov);
  *                                                                           --resume skips cues whose .mov already exists
@@ -44,11 +44,12 @@ async function main() {
     const ids = positional.length ? positional : CATALOG.map((m) => m.id);
     for (const id of ids) {
       const meta = CATALOG.find((m) => m.id === id);
-      const inputProps = { ...meta.defaultProps, showSafeZone: !!flag("safe", false), sfx: false };
+      const theme = flag("theme", null);
+      const inputProps = { ...meta.defaultProps, showSafeZone: !!flag("safe", false), sfx: false, ...(theme ? { theme } : {}) };
       const c = await comp(id, inputProps);
       for (const f of at) {
         const frame = Math.min(c.durationInFrames - 1, Math.round(c.durationInFrames * f));
-        const file = path.join(out, `${id}_${String(frame).padStart(3, "0")}.png`);
+        const file = path.join(out, `${id}${theme ? `--${theme}` : ""}_${String(frame).padStart(3, "0")}.png`);
         await renderStill({ serveUrl, composition: c, inputProps, frame, output: file, browserExecutable, scale: Number(flag("scale", 0.5)) });
         log(file);
       }
@@ -60,14 +61,15 @@ async function main() {
     for (const id of ids) {
       const meta = CATALOG.find((m) => m.id === id);
       // overlays/transitions get the backdrop in previews so they are visible on their own
-      const inputProps = { ...meta.defaultProps, background: "solid" };
+      const theme = flag("theme", null); // e.g. jafar-light / paper -> <id>--<theme>.mp4 for the gallery's theme switch
+      const inputProps = { ...meta.defaultProps, background: "solid", ...(theme ? { theme } : {}) };
       const c = await comp(id, inputProps);
-      const file = path.join(out, `${id}.mp4`);
+      const file = path.join(out, `${id}${theme ? `--${theme}` : ""}.mp4`);
       await renderMedia({
         serveUrl, composition: c, inputProps, codec: "h264", crf: 20, outputLocation: file,
         scale: Number(flag("scale", 0.5)), browserExecutable, concurrency: 2, imageFormat: "jpeg", jpegQuality: 90,
       });
-      const poster = path.join(out, `${id}.jpg`);
+      const poster = path.join(out, `${id}${theme ? `--${theme}` : ""}.jpg`);
       await renderStill({ serveUrl, composition: c, inputProps: { ...inputProps, sfx: false }, frame: Math.round(c.durationInFrames * 0.6), output: poster, imageFormat: "jpeg", jpegQuality: 85, browserExecutable, scale: 0.4 });
       log(file);
     }
