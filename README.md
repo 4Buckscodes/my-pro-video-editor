@@ -51,3 +51,14 @@ BROWSER_EXECUTABLE=/path/to/chromium node scripts/render.mjs stills bar-chart
 node scripts/auto-place.mjs transcript.json --out cues.json
 node scripts/export-registry.mjs        # writes registry.json
 ```
+
+## cover-generator/
+
+Branded 9:16 covers (Reels / TikTok / Shorts) and 16:9 YouTube thumbnails from one video frame: person cut-out
+(MediaPipe), dark or light looks chosen per video, and a check that everything stays inside the profile-grid crop. See
+`cover-generator/README.md`.
+
+```bash
+cd cover-generator && pip install -r requirements.txt
+python cover.py --video talk.mp4 --at 31.5 --text "99% AFTER 50" --look auto
+```
