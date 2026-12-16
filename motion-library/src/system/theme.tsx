@@ -7,6 +7,8 @@ import React from "react";
  */
 export type Theme = {
   name: string;
+  /** "dark" (default): glowing accents on a deep plate. "light": ink on paper, soft shadows, little glow. */
+  mode?: "dark" | "light";
   colors: {
     bg: string; // deepest background
     bg2: string; // lifted background (gradients)
@@ -75,6 +77,53 @@ export const THEMES = {
     grain: 0.35,
     vignette: 0.6,
     glow: 0.7,
+  },
+  /**
+   * Jafar's brand, light: navy ink on warm off-white. Bright #FFB400 can't be read as text on white, so the accent is
+   * a deeper gold (fills and highlights still read gold); green stays for positive figures. Same font system.
+   */
+  "jafar-light": {
+    name: "Jafar Light",
+    mode: "light",
+    colors: {
+      bg: "#EFE9DD",
+      bg2: "#FBF8F2",
+      surface: "rgba(255,255,255,0.92)",
+      edge: "rgba(14,27,51,0.12)",
+      text: "#0E1B33",
+      muted: "rgba(14,27,51,0.58)",
+      accent: "#B87A00",
+      accent2: "#138A50",
+      positive: "#138A50",
+      negative: "#C8352E",
+    },
+    fonts: { display: "SGBold", body: "ManropeB", mono: "Consolas, 'Cascadia Mono', monospace", serif: "PFItalic" },
+    radius: 32,
+    grain: 0.3,
+    vignette: 0.18,
+    glow: 0.25,
+  },
+  /** Editorial paper: near-black ink on cream, one deep red accent (the calm documentary-reel look). */
+  paper: {
+    name: "Paper",
+    mode: "light",
+    colors: {
+      bg: "#EEE6D6",
+      bg2: "#F7F1E5",
+      surface: "rgba(255,253,248,0.94)",
+      edge: "rgba(20,18,15,0.14)",
+      text: "#16130F",
+      muted: "rgba(22,19,15,0.56)",
+      accent: "#9B1B1E",
+      accent2: "#2F5D8A",
+      positive: "#2E7D4F",
+      negative: "#9B1B1E",
+    },
+    fonts: { display: "SGBold", body: "ManropeB", mono: "Consolas, 'Cascadia Mono', monospace", serif: "PFItalic" },
+    radius: 18,
+    grain: 0.45,
+    vignette: 0.12,
+    glow: 0.0,
   },
   /** Tech / AI / data: graphite with electric cyan and violet. */
   electric: {

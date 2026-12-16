@@ -40,7 +40,8 @@ Packages are installed and locked in `package-lock.json`. The install reported o
 
 ## motion-library/
 
-A separate Remotion 4.0.548 project: 34 themeable 9:16 motion-graphics pieces with an auto-placer that
+A separate Remotion 4.0.548 project: 35 themeable 9:16 motion-graphics pieces (dark, plus the light `jafar-light`
+and `paper` looks) with an auto-placer that
 drops them onto a transcript. See `motion-library/README.md` for the full piece list and commands.
 
 ```bash

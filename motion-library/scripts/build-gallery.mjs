@@ -18,7 +18,11 @@ const THEMES = [
   { id: "noir", name: "Noir Gold", sw: ["#06070B", "#12141C", "#E3B865", "#8FA8FF"] },
   { id: "jafar", name: "Jafar Navy", sw: ["#070D1A", "#14233F", "#FFB400", "#22D47B"] },
   { id: "electric", name: "Electric", sw: ["#05060A", "#0E1422", "#4FD8FF", "#A47BFF"] },
+  { id: "jafar-light", name: "Jafar Light", sw: ["#EFE9DD", "#FBF8F2", "#B87A00", "#138A50"] },
+  { id: "paper", name: "Paper", sw: ["#EEE6D6", "#F7F1E5", "#9B1B1E", "#16130F"] },
 ];
+// light looks that have their own preview files (<id>--<look>.mp4), switchable in the gallery
+const LOOKS = [{ id: "", name: "Dark" }, { id: "jafar-light", name: "Jafar Light" }, { id: "paper", name: "Paper" }];
 
 const pieces = CATALOG.map((m) => {
   const total = m.durations.medium;
@@ -37,6 +41,7 @@ const pieces = CATALOG.map((m) => {
     props: content,
     hasVideo: existsSync(path.join(OUT, "media", `${m.id}.mp4`)),
     hasPoster: existsSync(path.join(OUT, "media", `${m.id}.jpg`)),
+    looks: LOOKS.filter((l) => l.id && existsSync(path.join(OUT, "media", `${m.id}--${l.id}.mp4`))).map((l) => l.id),
   };
 });
 
@@ -44,7 +49,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&l
 const categories = [...new Set(pieces.map((p) => p.category))];
 
 const card = (p) => `
-<article class="card" data-cat="${esc(p.category)}">
+<article class="card" data-cat="${esc(p.category)}" data-id="${esc(p.id)}" data-looks="${esc(p.looks.join(" "))}">
   <div class="phone">
     ${p.hasVideo
       ? `<video src="media/${p.id}.mp4" ${p.hasPoster ? `poster="media/${p.id}.jpg"` : ""} muted loop playsinline preload="metadata"></video>
@@ -95,6 +100,8 @@ const html = `<!DOCTYPE html>
   nav button { font: 13px MXBold, sans-serif; letter-spacing:.04em; color:var(--muted); background:transparent; border:1px solid var(--edge);
                border-radius:999px; padding:8px 16px; cursor:pointer; }
   nav button[aria-pressed=true] { color:#0b0b0b; background:var(--gold); border-color:var(--gold); }
+  nav .looks { display:flex; gap:8px; margin-top:10px; }
+  nav .look-btn[aria-pressed=true] { background:#F3EEE3; border-color:#F3EEE3; }
   main { max-width:1320px; margin:0 auto; padding:32px; display:grid; grid-template-columns:repeat(auto-fill, minmax(600px, 1fr)); gap:28px; }
   .card { display:grid; grid-template-columns:220px 1fr; gap:24px; background:linear-gradient(160deg, rgba(255,255,255,.04), rgba(255,255,255,.01));
           border:1px solid var(--edge); border-radius:22px; padding:18px; }
@@ -139,13 +146,16 @@ const html = `<!DOCTYPE html>
   <div class="themes">${THEMES.map((t) => `<div class="theme"><i>${t.sw.map((c) => `<span style="background:${c}"></span>`).join("")}</i>&nbsp;&nbsp;${t.name} <code class="id">theme="${t.id}"</code></div>`).join("")}</div>
 </header>
 <nav aria-label="Filter by category"><div>
-  <button aria-pressed="true" data-f="*">All</button>
-  ${categories.map((c) => `<button aria-pressed="false" data-f="${esc(c)}">${esc(c)}</button>`).join("")}
+  <button class="cat-btn" aria-pressed="true" data-f="*">All</button>
+  ${categories.map((c) => `<button class="cat-btn" aria-pressed="false" data-f="${esc(c)}">${esc(c)}</button>`).join("")}
+</div><div class="looks" aria-label="Look">
+  ${LOOKS.map((l, i) => `<button class="look-btn" aria-pressed="${i === 0}" data-look="${l.id}">${l.name}</button>`).join("")}
 </div></nav>
 <main>${pieces.map(card).join("")}</main>
 <footer>
-  Previews use the default <b>Noir Gold</b> theme on the backdrop; overlays and transitions export transparent.
-  Rebuild: <code>node scripts/render.mjs previews</code> then <code>node scripts/build-gallery.mjs</code>.
+  Dark previews use the default <b>Noir Gold</b> theme; the Jafar Light / Paper switch shows the light themes
+  (<code>theme="jafar-light"</code> / <code>theme="paper"</code>). Overlays and transitions export transparent.
+  Rebuild: <code>node scripts/render.mjs previews [--theme jafar-light|paper]</code> then <code>node scripts/build-gallery.mjs</code>.
 </footer>
 <script>
   const vids = [...document.querySelectorAll(".card video")];
@@ -160,10 +170,22 @@ const html = `<!DOCTYPE html>
       v.muted = !on; b.classList.toggle("on", on); v.currentTime = 0; v.play().catch(() => {});
     });
   });
-  document.querySelectorAll("nav button").forEach((btn) => btn.addEventListener("click", () => {
-    document.querySelectorAll("nav button").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+  document.querySelectorAll(".cat-btn").forEach((btn) => btn.addEventListener("click", () => {
+    document.querySelectorAll(".cat-btn").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
     const f = btn.dataset.f;
     document.querySelectorAll(".card").forEach((c) => { c.hidden = f !== "*" && c.dataset.cat !== f; });
+  }));
+  // look switch: swap each preview to <id>--<look>.mp4 when that look was rendered, else keep the dark one
+  document.querySelectorAll(".look-btn").forEach((btn) => btn.addEventListener("click", () => {
+    document.querySelectorAll(".look-btn").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+    const look = btn.dataset.look;
+    document.body.dataset.look = look || "dark";
+    document.querySelectorAll(".card").forEach((c) => {
+      const v = c.querySelector("video"); if (!v) return;
+      const has = look && c.dataset.looks.split(" ").includes(look);
+      const base = "media/" + c.dataset.id + (has ? "--" + look : "");
+      v.src = base + ".mp4"; v.poster = base + ".jpg"; v.load();
+    });
   }));
 </script>
 </body>

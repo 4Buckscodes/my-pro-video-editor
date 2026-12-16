@@ -44,7 +44,7 @@ const HookTitleScene: React.FC<HookTitleProps> = ({ kicker, lines, accentLine = 
               transform: `${r.style.transform} scale(${mix(1.08, 1, r.p)})`,
               ...(isAccent
                 ? {
-                    backgroundImage: `linear-gradient(100deg, ${t.colors.accent} 0%, ${t.colors.accent} 38%, #FFFFFF 50%, ${t.colors.accent} 62%, ${t.colors.accent} 100%)`,
+                    backgroundImage: `linear-gradient(100deg, ${t.colors.accent} 0%, ${t.colors.accent} 38%, ${t.mode === "light" ? "#F2C766" : "#FFFFFF"} 50%, ${t.colors.accent} 62%, ${t.colors.accent} 100%)`,
                     backgroundSize: "300% 100%",
                     backgroundPosition: `${mix(100, 0, sweep)}% 0`,
                     WebkitBackgroundClip: "text",

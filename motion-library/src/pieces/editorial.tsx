@@ -32,7 +32,7 @@ const BigWordsScene: React.FC<BigWordsProps & { beats?: number[] }> = ({ words, 
     const size = Math.min(150, Math.floor(usable / (Math.max(8, ws.join(" ").length) * EM_W)));
     return (
       <AbsoluteFill>
-        <div style={{ position: "absolute", left: m, width: usable, top: H * 0.07, textAlign: "center", fontSize: size, lineHeight: 1, letterSpacing: -2, color: color ?? t.colors.text, whiteSpace: "nowrap" }}>
+        <div style={{ position: "absolute", left: m, width: usable, top: H * 0.07, textAlign: "center", fontSize: size, lineHeight: 1, letterSpacing: -2, color: color ?? "#FFFFFF" /* always over footage: white in every theme */, whiteSpace: "nowrap" }}>
           {line}
         </div>
       </AbsoluteFill>
@@ -69,7 +69,7 @@ const BigWordsScene: React.FC<BigWordsProps & { beats?: number[] }> = ({ words, 
               fontSize: size,
               lineHeight: 1,
               letterSpacing: -size * 0.02,
-              color: color ?? t.colors.text,
+              color: color ?? "#FFFFFF" /* always over footage: white in every theme */,
               whiteSpace: "nowrap",
             }}
           >
