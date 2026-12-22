@@ -4,10 +4,10 @@ import { lowerThird, pipCard, pipGeometry, toolCard, type LowerThirdProps, type 
 import { definePiece, fitSize } from "../system/definePiece";
 import { EASE_IN_OUT, EASE_OUT, life, mix, prog } from "../system/motion";
 import { H, SAFE, SAFE_W } from "../system/safezone";
-import { alpha, useTheme } from "../system/theme";
+import { alpha, panelStyle, useTheme } from "../system/theme";
 
-// Overlays sit on top of footage with no backdrop-blur available (alpha export),
-// so their glass is a dark tinted fill rather than a see-through one.
+// Overlays export as alpha, so CSS cannot blur the footage. By default they use a dark tinted fill; with `glass` they turn
+// see-through (panelStyle) and the compositor blurs the footage behind them.
 
 // ---------------------------------------------------------------- Tool Card
 
@@ -48,9 +48,11 @@ const ToolCardScene: React.FC<ToolCardProps> = ({ name, tagline, glyph, position
           gap: 34,
           padding: "30px 46px 30px 30px",
           borderRadius: t.radius + 6,
-          background: `linear-gradient(160deg, ${alpha(t.colors.bg2, 0.92)}, ${alpha(t.colors.bg, 0.88)})`,
-          border: `1.5px solid ${t.colors.edge}`,
-          boxShadow: `0 30px 70px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.15), 0 0 ${40 * t.glow * sweep * (1 - sweep) * 4}px ${alpha(t.colors.accent, 0.35)}`,
+          ...panelStyle(t, {
+            background: `linear-gradient(160deg, ${alpha(t.colors.bg2, 0.92)}, ${alpha(t.colors.bg, 0.88)})`,
+            border: `1.5px solid ${t.colors.edge}`,
+            boxShadow: `0 30px 70px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.15), 0 0 ${40 * t.glow * sweep * (1 - sweep) * 4}px ${alpha(t.colors.accent, 0.35)}`,
+          }),
           overflow: "hidden",
           maxWidth: SAFE_W,
         }}
@@ -131,8 +133,13 @@ const LowerThirdScene: React.FC<LowerThirdProps> = ({ name, role }) => {
         style={{
           position: "absolute",
           inset: 0,
+          // a glass panel has a visible edge, so it hugs the text instead of running the full width
+          ...(t.glass ? { right: "auto", width: Math.min(SAFE_W + 20, Math.max(name.length * nameSize * 0.56, role.length * 27) + 110) } : {}),
           borderRadius: t.radius,
-          background: `linear-gradient(90deg, ${alpha(t.colors.bg, 0.85)} 0%, ${alpha(t.colors.bg, 0.6)} 55%, transparent 100%)`,
+          boxSizing: "border-box",
+          ...panelStyle(t, {
+            background: `linear-gradient(90deg, ${alpha(t.colors.bg, 0.85)} 0%, ${alpha(t.colors.bg, 0.6)} 55%, transparent 100%)`,
+          }),
           clipPath: `inset(0 ${(1 - plate) * 100}% 0 0)`,
         }}
       />

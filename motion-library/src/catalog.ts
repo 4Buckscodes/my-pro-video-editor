@@ -57,7 +57,15 @@ export type TriggerType =
   | "website" // "website", "dot com", "link"
   | "code" // "script / code / query / terminal" near a coding tool
   | "process" // "… then … then …" chains
-  | "matrix"; // "high risk … low return" pairs
+  | "matrix" // "high risk … low return" pairs
+  | "search" // "google / search for / look up …"
+  | "message" // "I got a message / an email / a notification"
+  | "chat" // "he texted / messaged / DM'd me …"
+  | "myth" // "people think … but actually …"
+  | "checklist" // "make sure you have / ask for …" + items
+  | "chapter" // numbered tips: "tip one … tip two …"
+  | "pointer" // hand-placed: point at something in the shot
+  | "layout"; // "floor plan / layout" + bedrooms or sqm
 
 export type Trigger = { type: TriggerType; priority: number; note: string };
 
@@ -77,6 +85,13 @@ export type BaseProps = {
   showSafeZone?: boolean;
   /** Background plate under full-screen pieces: "glow" (default), "grid" (tech floor) or "texture" (brushed, warmer). */
   plate?: "glow" | "grid" | "texture";
+  /**
+   * Real frosted glass over footage: cards and full-screen plates become see-through tints. The compositor must blur the
+   * footage behind them (it keys on this render's alpha). "smoky": tinted navy (or white) glass, panels >= 0.36, shadows
+   * <= 0.14. `true`/"morph" (default): glassmorphism, bright see-through white panels, white rims, colour orbs, panels >= 0.08, shadows <= 0.03.
+   * Default false = solid fills.
+   */
+  glass?: boolean | "smoky" | "morph";
 };
 
 export type PieceMeta<P = Record<string, unknown>> = {
@@ -940,6 +955,190 @@ export const bigWords: PieceMeta<BigWordsProps> = {
 };
 
 /** Order here = order in the gallery. */
+// ---------------------------------------------------------------- batch 4 (2026-12-22): engagement & explainer pieces
+
+/** Typing speed shared by the search bar component and its SFX. */
+export const searchTyping = (query: string) => ({ start: 10, span: Math.round(Math.min(query.length * 1.6, 45)) });
+
+export type SearchBarProps = { query: string; suggestions?: string[]; position?: "top" | "middle" | number };
+export type NotificationProps = { app: string; title: string; body?: string; time?: string; glyph?: string; position?: "top" | "middle" | number };
+export type ChatThreadProps = { title?: string; messages: { from: "them" | "me"; text: string }[] };
+export type MythFactProps = { myth: string; fact: string; mythLabel?: string; factLabel?: string };
+export type ChecklistProps = { title?: string; items: { text: string; ok?: boolean }[]; position?: "top" | "middle" | number };
+export type ChapterBarProps = { index: number; total: number; label: string; kicker?: string };
+/** x, y, r in frame pixels (1080x1920) of the thing to point at; the label sits on `side` of it. */
+export type AnnotateProps = { x: number; y: number; r?: number; label: string; side?: "left" | "right"; shape?: "circle" | "box" };
+/** Rooms on a grid of `cols` x `rows` units (x, y, w, h in units). Only ever a real layout. */
+export type FloorPlanProps = {
+  title?: string;
+  area?: string;
+  cols?: number;
+  rows?: number;
+  rooms: { name: string; x: number; y: number; w: number; h: number; size?: string; highlight?: boolean }[];
+};
+
+export const searchBar: PieceMeta<SearchBarProps> = {
+  id: "search-bar",
+  title: "Search Bar",
+  category: "Overlays",
+  layout: "overlay",
+  description:
+    "A search bar in the free band: the query types itself with a blinking caret, then up to 3 suggestions drop in under it. Transparent; turns to glass with `glass`.",
+  durations: d(2.5, 3.5, 5),
+  defaultBackground: "transparent",
+  triggers: [{ type: "search", priority: 3, note: "\"google / search for / look up …\": the words he says he searched." }],
+  defaultProps: { query: "how to verify C of O in Lagos", suggestions: ["Lagos land registry search", "C of O vs governor's consent"], position: "top" },
+  beatCount: () => 1,
+  cues: (p) => {
+    const { start, span } = searchTyping(p.query);
+    const ticks: Cue[] = [];
+    for (let f = start; f < start + span; f += 3) ticks.push({ at: f, sound: "tick", gain: -16 });
+    return [{ at: 0, sound: "whoosh_air", gain: -11 }, ...ticks, ...(p.suggestions?.length ? [{ at: start + span + 6, sound: "glint" as Sound, gain: -10 }] : [])];
+  },
+};
+
+export const notification: PieceMeta<NotificationProps> = {
+  id: "notification",
+  title: "Notification",
+  category: "Social proof & CTA",
+  layout: "overlay",
+  description:
+    "A phone-style banner drops in from the top: app icon, app name and time, a bold title and one line of body. Only for a message that really came in.",
+  durations: d(2, 3, 4),
+  defaultBackground: "transparent",
+  triggers: [{ type: "message", priority: 3, note: "\"I got a message / an email / a notification / an alert …\"." }],
+  defaultProps: { app: "Hamlet", title: "New booking: 3 nights", body: "Yaba 2-bed apartment, check-in Friday", time: "now", glyph: "H", position: "top" },
+  beatCount: () => 1,
+  cues: () => [{ at: 0, sound: "whoosh_air", gain: -12 }, { at: 9, sound: "glint", gain: -6 }],
+};
+
+export const chatThread: PieceMeta<ChatThreadProps> = {
+  id: "chat-thread",
+  title: "Chat Thread",
+  category: "Social proof & CTA",
+  layout: "full",
+  description:
+    "A short text conversation: their bubbles (glass, left) arrive after typing dots, his replies (accent, right) pop in on their beats. 2–5 messages, real words only.",
+  durations: d(3.5, 5, 7),
+  defaultBackground: "solid",
+  triggers: [{ type: "chat", priority: 3, note: "\"he texted me / messaged me / sent me a DM / asked me …\" followed by what was said." }],
+  defaultProps: {
+    title: "A CLIENT, LAST WEEK",
+    messages: [
+      { from: "them", text: "Is the land in Ibeju-Lekki safe to buy?" },
+      { from: "me", text: "Ask for the survey plan first." },
+      { from: "them", text: "They said it's under excision" },
+      { from: "me", text: "Then check it at the registry before you pay anything." },
+    ],
+  },
+  beatCount: (p) => p.messages.length,
+  cues: (p, total) => {
+    const b = beatsFor(p.messages.length, total, p.beats, 14);
+    return [{ at: 0, sound: "whoosh_air", gain: -8 }, ...b.map((at, i): Cue => ({ at, sound: p.messages[i].from === "me" ? "glint" : "tick", gain: p.messages[i].from === "me" ? -9 : -6 }))];
+  },
+};
+
+export const mythFact: PieceMeta<MythFactProps> = {
+  id: "myth-fact",
+  title: "Myth vs Fact",
+  category: "Cutaways",
+  layout: "full",
+  description:
+    "The belief appears on a card, gets struck through and stamped MYTH, then the truth rises on a lit card with a drawing tick and a FACT label.",
+  durations: d(3.5, 5, 6.5),
+  defaultBackground: "solid",
+  triggers: [{ type: "myth", priority: 4, note: "\"people think / most people believe … but / actually / the truth is …\", or the word myth." }],
+  defaultProps: { myth: "You need ₦50M to start in real estate", fact: "You can start with land in a growing area", mythLabel: "MYTH", factLabel: "FACT" },
+  beatCount: () => 2,
+  cues: (p, total) => {
+    const b = beatsFor(2, total, p.beats, 10);
+    return [{ at: 0, sound: "whoosh_air", gain: -7 }, { at: b[0] + 16, sound: "sub_hit", gain: -4 }, { at: b[1], sound: "whoosh_deep", gain: -9 }, { at: b[1] + 14, sound: "shimmer", gain: -10 }];
+  },
+};
+
+export const checklist: PieceMeta<ChecklistProps> = {
+  id: "checklist",
+  title: "Checklist",
+  category: "Overlays",
+  layout: "overlay",
+  description:
+    "A floating card of 2–5 items in the free band: each box ticks green (or crosses red for `ok: false`) on its spoken beat. Made for documents and due-diligence checks.",
+  durations: d(3, 4.5, 6),
+  defaultBackground: "transparent",
+  triggers: [{ type: "checklist", priority: 3, note: "\"make sure you have / ask for / check …\" followed by 2+ items." }],
+  defaultProps: {
+    title: "BEFORE YOU PAY",
+    items: [{ text: "Survey plan" }, { text: "C of O or Governor's consent" }, { text: "Registry search" }, { text: "\"Trust me\" receipt", ok: false }],
+    position: "top",
+  },
+  beatCount: (p) => p.items.length,
+  cues: (p, total) => {
+    const b = beatsFor(p.items.length, total, p.beats, 12);
+    return [{ at: 0, sound: "whoosh_air", gain: -11 }, ...b.map((at, i): Cue => (p.items[i].ok === false ? { at, sound: "sub_hit", gain: -12 } : { at, sound: "tick", gain: -7 }))];
+  },
+};
+
+export const chapterBar: PieceMeta<ChapterBarProps> = {
+  id: "chapter-bar",
+  title: "Chapter Bar",
+  category: "Overlays",
+  layout: "overlay",
+  description:
+    "A slim progress pill along the top: \"02 / 05\" and the point's name, over a segmented bar whose current segment fills. Keeps viewers through numbered tips.",
+  durations: d(2, 2.8, 3.5),
+  defaultBackground: "transparent",
+  triggers: [{ type: "chapter", priority: 2, note: "3+ numbered points: \"tip one / number two / step three / mistake four\"." }],
+  defaultProps: { index: 2, total: 5, label: "Check the title", kicker: "TIP" },
+  beatCount: () => 1,
+  cues: () => [{ at: 0, sound: "tick", gain: -9 }, { at: 12, sound: "glint", gain: -13 }],
+};
+
+export const annotate: PieceMeta<AnnotateProps> = {
+  id: "annotate",
+  title: "Annotate",
+  category: "Overlays",
+  layout: "overlay",
+  description:
+    "Points at something in the shot: a hand-drawn circle (or box) draws around it, a curved arrow draws from a small label. Coordinates come from looking at the frame.",
+  durations: d(1.8, 2.5, 3.5),
+  defaultBackground: "transparent",
+  triggers: [{ type: "pointer", priority: 1, note: "Hand-placed with --add: \"look at this / right there / this building\", x/y read off the frame." }],
+  defaultProps: { x: 640, y: 760, r: 130, label: "The new road", side: "left", shape: "circle" },
+  beatCount: () => 1,
+  cues: () => [{ at: 2, sound: "whoosh_air", gain: -13 }, { at: 16, sound: "glint", gain: -9 }],
+};
+
+export const floorPlan: PieceMeta<FloorPlanProps> = {
+  id: "floor-plan",
+  title: "Floor Plan",
+  category: "Real estate",
+  layout: "full",
+  description:
+    "A blueprint-style plan on a glass card: outer walls draw, rooms draw in one by one with name and size, then the total area lands. Real layouts only.",
+  durations: d(4, 5.5, 7),
+  defaultBackground: "solid",
+  triggers: [{ type: "layout", priority: 3, note: "\"floor plan / layout\" near bedrooms or square metres. Rooms must come from the real plan." }],
+  defaultProps: {
+    title: "THE LAYOUT",
+    area: "3 BED · 145 SQM",
+    cols: 10,
+    rows: 9,
+    rooms: [
+      { name: "Living", x: 0, y: 0, w: 6, h: 5, size: "38 sqm", highlight: true },
+      { name: "Kitchen", x: 6, y: 0, w: 4, h: 3, size: "14 sqm" },
+      { name: "Bath", x: 6, y: 3, w: 4, h: 2, size: "7 sqm" },
+      { name: "Master", x: 0, y: 5, w: 4, h: 4, size: "20 sqm" },
+      { name: "Bed 2", x: 4, y: 5, w: 3, h: 4, size: "14 sqm" },
+      { name: "Bed 3", x: 7, y: 5, w: 3, h: 4, size: "13 sqm" },
+    ],
+  },
+  beatCount: (p) => p.rooms.length,
+  cues: (p, total) => {
+    const b = beatsFor(p.rooms.length, total, p.beats, 22);
+    return [{ at: 0, sound: "whoosh_deep", gain: -7 }, ...b.map((at): Cue => ({ at, sound: "tick", gain: -10 })), { at: Math.round(total * 0.7), sound: "shimmer", gain: -10 }];
+  },
+};
+
 export const CATALOG = [
   hookTitle,
   bigStatement,
@@ -976,4 +1175,12 @@ export const CATALOG = [
   backdrop,
   gridBackdrop,
   textureBackdrop,
+  searchBar,
+  notification,
+  chatThread,
+  mythFact,
+  checklist,
+  chapterBar,
+  annotate,
+  floorPlan,
 ] as unknown as PieceMeta[];

@@ -5,7 +5,7 @@ import { definePiece, fitSize } from "../system/definePiece";
 import { beatsFor, EASE_OUT, life, mix, prog, reveal } from "../system/motion";
 import { H, SAFE, SAFE_W, SafeArea } from "../system/safezone";
 import { Glass, Kicker } from "../system/Stage";
-import { alpha, useTheme } from "../system/theme";
+import { alpha, panelStyle, useTheme } from "../system/theme";
 
 const Star: React.FC<{ fill: number; color: string; empty: string }> = ({ fill, color, empty }) => (
   <svg width={64} height={62} viewBox="0 0 24 23">
@@ -134,9 +134,11 @@ const ClientsStripScene: React.FC<ClientsStripProps> = ({ title = "WORKED WITH",
                   color: t.colors.text,
                   padding: "16px 28px",
                   borderRadius: t.radius,
-                  background: `linear-gradient(160deg, ${alpha(t.colors.bg2, 0.92)}, ${alpha(t.colors.bg, 0.88)})`,
-                  border: `1.5px solid ${t.colors.edge}`,
-                  boxShadow: "0 16px 40px rgba(0,0,0,0.5)",
+                  ...panelStyle(t, {
+                    background: `linear-gradient(160deg, ${alpha(t.colors.bg2, 0.92)}, ${alpha(t.colors.bg, 0.88)})`,
+                    border: `1.5px solid ${t.colors.edge}`,
+                    boxShadow: "0 16px 40px rgba(0,0,0,0.5)",
+                  }),
                   opacity: p,
                   transform: `translateY(${(1 - p) * 20}px)`,
                 }}

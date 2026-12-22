@@ -5,9 +5,10 @@ Pieces are placed automatically from a transcript: spoken numbers, lists and too
 intros, property listings and strong statements, and (batch 1) quotes, ages/years, before/after,
 percentages, the talk's key term and the closing call to action, and (batch 2) trends over time, clusters of
 mixed figures, area stats, nearby landmarks and concepts like a ripple effect, and (batch 3) testimonials, client
-names, apps, spoken domains, code talk, "then … then" processes and high/low pairs.
+names, apps, spoken domains, code talk, "then … then" processes and high/low pairs, and (batch 4) searches,
+messages, texted questions, myths, document checklists, numbered tips and floor plans.
 
-## The 35 pieces
+## The 43 pieces
 
 | id | category | layout | triggered by |
 |---|---|---|---|
@@ -39,6 +40,14 @@ names, apps, spoken domains, code talk, "then … then" processes and high/low p
 | `code-block` | Tech | full | "script / code / query / terminal" near Python, SQL, pandas… (paste the real code; it never invents any) |
 | `pipeline` | Tech | full | "you X, then Y, then Z" chains |
 | `matrix-2x2` | Tech | full | two "high/low X" pairs ("high return … high risk") |
+| `search-bar` | Overlays | overlay, alpha | "I googled / searched for / looked up …" (the query types itself; suggestions optional, real ones only) |
+| `notification` | Social proof & CTA | overlay, alpha | "I got a message / an email / a notification / an alert" (a real message only, no brand logos) |
+| `chat-thread` | Social proof & CTA | full | "a client texted / messaged / asked me …" (their real words; add the reply) |
+| `myth-fact` | Cutaways | full | "most people think / believe … but / actually / the truth is …", or "myth" |
+| `checklist` | Overlays | overlay, alpha | "make sure you have / ask for / check for X, Y and Z" (`ok: false` crosses an item out) |
+| `chapter-bar` | Overlays | overlay, alpha | 3+ numbered points: "tip one … tip two … tip three" (one bar at each) |
+| `annotate` | Overlays | overlay, alpha | hand-placed with `--add`: a drawn circle/box + arrow + label at x, y read off the frame |
+| `floor-plan` | Real estate | full | "floor plan / layout" near bedrooms or sqm (rooms only from the real plan) |
 | `end-card` | Social proof & CTA | full | "send me a DM / follow / link in bio", else the last "my name is" in the final quarter |
 | `light-sweep` | Transitions | transition, alpha | `--cuts` times (block changes) |
 | `zoom-burst` | Transitions | transition, alpha | `--cuts`, rotated in by `--transitions mix` (default) |
@@ -55,6 +64,9 @@ names, captions, CTA). Polish them before rendering. Still to build: see "Roadma
 - ~~Batch 2~~ done 2026-12-10: line chart, KPI row, market stats, map callout, flywheel.
 - ~~Batch 3~~ done 2026-12-10: zoom burst + shape reveal transitions (mixed in at cuts), grid/texture plates,
   testimonial, clients strip, phone + browser mockups, code block, pipeline, 2x2 matrix.
+- ~~Batch 4~~ done 2026-12-22: search bar, notification, chat thread, myth vs fact, checklist, chapter bar,
+  annotate, floor plan (researched from current short-form editing trends: kinetic UI moments, numbered retention
+  markers, on-screen annotation).
 - ~~PiP talking-head card~~ done: `pip-card` (frame only; the face video is placed in the `pipGeometry()` rect by the pipeline).
 
 ## Shared system (`src/system`)
