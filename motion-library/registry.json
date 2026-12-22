@@ -1,6 +1,6 @@
 {
   "fps": 30,
-  "count": 35,
+  "count": 43,
   "pieces": [
     {
       "id": "hook-title",
@@ -1060,6 +1060,299 @@
       "defaultProps": {
         "headline": "",
         "plate": "texture"
+      }
+    },
+    {
+      "id": "search-bar",
+      "title": "Search Bar",
+      "category": "Overlays",
+      "layout": "overlay",
+      "description": "A search bar in the free band: the query types itself with a blinking caret, then up to 3 suggestions drop in under it. Transparent; turns to glass with `glass`.",
+      "durations": {
+        "short": 75,
+        "medium": 105,
+        "long": 150
+      },
+      "defaultBackground": "transparent",
+      "triggers": [
+        {
+          "type": "search",
+          "priority": 3,
+          "note": "\"google / search for / look up …\": the words he says he searched."
+        }
+      ],
+      "defaultProps": {
+        "query": "how to verify C of O in Lagos",
+        "suggestions": [
+          "Lagos land registry search",
+          "C of O vs governor's consent"
+        ],
+        "position": "top"
+      }
+    },
+    {
+      "id": "notification",
+      "title": "Notification",
+      "category": "Social proof & CTA",
+      "layout": "overlay",
+      "description": "A phone-style banner drops in from the top: app icon, app name and time, a bold title and one line of body. Only for a message that really came in.",
+      "durations": {
+        "short": 60,
+        "medium": 90,
+        "long": 120
+      },
+      "defaultBackground": "transparent",
+      "triggers": [
+        {
+          "type": "message",
+          "priority": 3,
+          "note": "\"I got a message / an email / a notification / an alert …\"."
+        }
+      ],
+      "defaultProps": {
+        "app": "Hamlet",
+        "title": "New booking: 3 nights",
+        "body": "Yaba 2-bed apartment, check-in Friday",
+        "time": "now",
+        "glyph": "H",
+        "position": "top"
+      }
+    },
+    {
+      "id": "chat-thread",
+      "title": "Chat Thread",
+      "category": "Social proof & CTA",
+      "layout": "full",
+      "description": "A short text conversation: their bubbles (glass, left) arrive after typing dots, his replies (accent, right) pop in on their beats. 2–5 messages, real words only.",
+      "durations": {
+        "short": 105,
+        "medium": 150,
+        "long": 210
+      },
+      "defaultBackground": "solid",
+      "triggers": [
+        {
+          "type": "chat",
+          "priority": 3,
+          "note": "\"he texted me / messaged me / sent me a DM / asked me …\" followed by what was said."
+        }
+      ],
+      "defaultProps": {
+        "title": "A CLIENT, LAST WEEK",
+        "messages": [
+          {
+            "from": "them",
+            "text": "Is the land in Ibeju-Lekki safe to buy?"
+          },
+          {
+            "from": "me",
+            "text": "Ask for the survey plan first."
+          },
+          {
+            "from": "them",
+            "text": "They said it's under excision"
+          },
+          {
+            "from": "me",
+            "text": "Then check it at the registry before you pay anything."
+          }
+        ]
+      }
+    },
+    {
+      "id": "myth-fact",
+      "title": "Myth vs Fact",
+      "category": "Cutaways",
+      "layout": "full",
+      "description": "The belief appears on a card, gets struck through and stamped MYTH, then the truth rises on a lit card with a drawing tick and a FACT label.",
+      "durations": {
+        "short": 105,
+        "medium": 150,
+        "long": 195
+      },
+      "defaultBackground": "solid",
+      "triggers": [
+        {
+          "type": "myth",
+          "priority": 4,
+          "note": "\"people think / most people believe … but / actually / the truth is …\", or the word myth."
+        }
+      ],
+      "defaultProps": {
+        "myth": "You need ₦50M to start in real estate",
+        "fact": "You can start with land in a growing area",
+        "mythLabel": "MYTH",
+        "factLabel": "FACT"
+      }
+    },
+    {
+      "id": "checklist",
+      "title": "Checklist",
+      "category": "Overlays",
+      "layout": "overlay",
+      "description": "A floating card of 2–5 items in the free band: each box ticks green (or crosses red for `ok: false`) on its spoken beat. Made for documents and due-diligence checks.",
+      "durations": {
+        "short": 90,
+        "medium": 135,
+        "long": 180
+      },
+      "defaultBackground": "transparent",
+      "triggers": [
+        {
+          "type": "checklist",
+          "priority": 3,
+          "note": "\"make sure you have / ask for / check …\" followed by 2+ items."
+        }
+      ],
+      "defaultProps": {
+        "title": "BEFORE YOU PAY",
+        "items": [
+          {
+            "text": "Survey plan"
+          },
+          {
+            "text": "C of O or Governor's consent"
+          },
+          {
+            "text": "Registry search"
+          },
+          {
+            "text": "\"Trust me\" receipt",
+            "ok": false
+          }
+        ],
+        "position": "top"
+      }
+    },
+    {
+      "id": "chapter-bar",
+      "title": "Chapter Bar",
+      "category": "Overlays",
+      "layout": "overlay",
+      "description": "A slim progress pill along the top: \"02 / 05\" and the point's name, over a segmented bar whose current segment fills. Keeps viewers through numbered tips.",
+      "durations": {
+        "short": 60,
+        "medium": 84,
+        "long": 105
+      },
+      "defaultBackground": "transparent",
+      "triggers": [
+        {
+          "type": "chapter",
+          "priority": 2,
+          "note": "3+ numbered points: \"tip one / number two / step three / mistake four\"."
+        }
+      ],
+      "defaultProps": {
+        "index": 2,
+        "total": 5,
+        "label": "Check the title",
+        "kicker": "TIP"
+      }
+    },
+    {
+      "id": "annotate",
+      "title": "Annotate",
+      "category": "Overlays",
+      "layout": "overlay",
+      "description": "Points at something in the shot: a hand-drawn circle (or box) draws around it, a curved arrow draws from a small label. Coordinates come from looking at the frame.",
+      "durations": {
+        "short": 54,
+        "medium": 75,
+        "long": 105
+      },
+      "defaultBackground": "transparent",
+      "triggers": [
+        {
+          "type": "pointer",
+          "priority": 1,
+          "note": "Hand-placed with --add: \"look at this / right there / this building\", x/y read off the frame."
+        }
+      ],
+      "defaultProps": {
+        "x": 640,
+        "y": 760,
+        "r": 130,
+        "label": "The new road",
+        "side": "left",
+        "shape": "circle"
+      }
+    },
+    {
+      "id": "floor-plan",
+      "title": "Floor Plan",
+      "category": "Real estate",
+      "layout": "full",
+      "description": "A blueprint-style plan on a glass card: outer walls draw, rooms draw in one by one with name and size, then the total area lands. Real layouts only.",
+      "durations": {
+        "short": 120,
+        "medium": 165,
+        "long": 210
+      },
+      "defaultBackground": "solid",
+      "triggers": [
+        {
+          "type": "layout",
+          "priority": 3,
+          "note": "\"floor plan / layout\" near bedrooms or square metres. Rooms must come from the real plan."
+        }
+      ],
+      "defaultProps": {
+        "title": "THE LAYOUT",
+        "area": "3 BED · 145 SQM",
+        "cols": 10,
+        "rows": 9,
+        "rooms": [
+          {
+            "name": "Living",
+            "x": 0,
+            "y": 0,
+            "w": 6,
+            "h": 5,
+            "size": "38 sqm",
+            "highlight": true
+          },
+          {
+            "name": "Kitchen",
+            "x": 6,
+            "y": 0,
+            "w": 4,
+            "h": 3,
+            "size": "14 sqm"
+          },
+          {
+            "name": "Bath",
+            "x": 6,
+            "y": 3,
+            "w": 4,
+            "h": 2,
+            "size": "7 sqm"
+          },
+          {
+            "name": "Master",
+            "x": 0,
+            "y": 5,
+            "w": 4,
+            "h": 4,
+            "size": "20 sqm"
+          },
+          {
+            "name": "Bed 2",
+            "x": 4,
+            "y": 5,
+            "w": 3,
+            "h": 4,
+            "size": "14 sqm"
+          },
+          {
+            "name": "Bed 3",
+            "x": 7,
+            "y": 5,
+            "w": 3,
+            "h": 4,
+            "size": "13 sqm"
+          }
+        ]
       }
     }
   ]

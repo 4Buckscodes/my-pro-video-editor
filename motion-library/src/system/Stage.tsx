@@ -12,7 +12,7 @@ import {
 import type { BaseProps, Cue } from "../catalog.ts";
 import { life, mix } from "./motion";
 import { SafeZoneGuide } from "./safezone";
-import { alpha, resolveTheme, ThemeProvider, useTheme, type ThemeProp } from "./theme";
+import { alpha, panelStyle, resolveTheme, ThemeProvider, useTheme, type Theme, type ThemeProp } from "./theme";
 
 // ---------------------------------------------------------------- fonts
 
@@ -119,6 +119,39 @@ export const Backdrop: React.FC<{ plate?: "glow" | "grid" | "texture" }> = ({ pl
   const s = frame / 30;
   const g1 = { x: 30 + Math.sin(s * 0.35) * 12, y: 28 + Math.cos(s * 0.28) * 8 };
   const g2 = { x: 72 + Math.cos(s * 0.3) * 10, y: 70 + Math.sin(s * 0.33) * 8 };
+  if (t.glass === "morph") {
+    // glassmorphism plate: a light tint over the blurred footage with two big soft colour orbs drifting under the cards
+    const light = t.mode === "light";
+    const orb = (c: string, a: number, x: number, y: number, w: number) => (
+      <div style={{ position: "absolute", left: `${x}%`, top: `${y}%`, width: w, height: w, marginLeft: -w / 2, marginTop: -w / 2,
+        borderRadius: 999, background: `radial-gradient(circle, ${alpha(c, a)} 0%, ${alpha(c, a * 0.55)} 45%, transparent 70%)` }} />
+    );
+    return (
+      <AbsoluteFill style={{ background: light
+        ? `linear-gradient(170deg, ${alpha(t.colors.bg2, 0.5)} 0%, ${alpha(t.colors.bg, 0.62)} 100%)`
+        : `linear-gradient(170deg, ${alpha(t.colors.bg2, 0.3)} 0%, ${alpha(t.colors.bg, 0.46)} 100%)` }}>
+        {orb(t.colors.accent, light ? 0.34 : 0.5, g1.x, g1.y, 760)}
+        {orb(t.colors.accent2, light ? 0.3 : 0.46, g2.x, g2.y, 680)}
+        {plate === "grid" ? <GridFloor /> : null}
+      </AbsoluteFill>
+    );
+  }
+  if (t.glass) {
+    // glass plate: a see-through tint; the footage behind it is blurred by the compositor. No grain (it would flicker the mask).
+    const light = t.mode === "light";
+    return (
+      <AbsoluteFill
+        style={{
+          background: light
+            ? `linear-gradient(170deg, ${alpha(t.colors.bg2, 0.72)} 0%, ${alpha(t.colors.bg, 0.8)} 100%)`
+            : `linear-gradient(170deg, ${alpha(t.colors.bg2, 0.46)} 0%, ${alpha(t.colors.bg, 0.6)} 100%)`,
+        }}
+      >
+        <AbsoluteFill style={{ background: `radial-gradient(42% 26% at ${g1.x}% ${g1.y}%, ${alpha(t.colors.accent, light ? 0.08 : 0.16 * t.glow)} 0%, transparent 100%)` }} />
+        {plate === "grid" ? <GridFloor /> : null}
+      </AbsoluteFill>
+    );
+  }
   if (t.mode === "light") {
     // paper plate: warm off-white with a soft top light, faint drifting tint, fine grain and a gentle warm vignette
     return (
@@ -193,6 +226,15 @@ export const Glass: React.FC<{ children: React.ReactNode; style?: React.CSSPrope
         backdropFilter: "blur(24px)",
         overflow: "hidden",
         ...style,
+        ...(t.glass
+          ? {
+              ...panelStyle(t, {}),
+              // the winning / lit card keeps its accent rim
+              ...(glow > 0 ? { border: `2px solid ${alpha(t.colors.accent, mix(0.45, 0.95, glow))}` } : {}),
+              // morph: frost the colour orbs drawn behind the card in this same render (footage is blurred by the compositor)
+              backdropFilter: t.glass === "morph" ? "blur(34px) saturate(1.5)" : "none",
+            }
+          : {}),
       }}
     >
       {children}
@@ -258,7 +300,9 @@ export const Stage: React.FC<{
   useFonts();
   const frame = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
-  const theme = resolveTheme(props.theme as ThemeProp);
+  const base = resolveTheme(props.theme as ThemeProp);
+  const glass: Theme["glass"] = props.glass === "smoky" ? "smoky" : props.glass ? "morph" : false;
+  const theme = glass ? { ...base, glass } : base;
   const bg = props.background ?? defaultBackground;
   const { inP, outP } = life(frame, durationInFrames, 16, 12);
   // full-screen cutaways open from the footage: fade + settle from a slight zoom; exit pushes forward

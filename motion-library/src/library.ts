@@ -15,6 +15,8 @@ import { ClientsStrip, Testimonial } from "./pieces/social";
 import { BrowserMockup, PhoneMockup } from "./pieces/mockups";
 import { CodeBlock, Matrix2x2, Pipeline } from "./pieces/tech";
 import { BigWords } from "./pieces/editorial";
+import { Annotate, ChapterBar, ChatThread, Notification, SearchBar } from "./pieces/engage";
+import { Checklist, FloorPlan, MythFact } from "./pieces/proof";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type AnyPiece = React.FC<any>;
@@ -56,6 +58,14 @@ export const COMPONENTS: Record<string, AnyPiece> = {
   pipeline: Pipeline,
   "matrix-2x2": Matrix2x2,
   "big-words": BigWords,
+  "search-bar": SearchBar,
+  notification: Notification,
+  "chat-thread": ChatThread,
+  "myth-fact": MythFact,
+  checklist: Checklist,
+  "chapter-bar": ChapterBar,
+  annotate: Annotate,
+  "floor-plan": FloorPlan,
 };
 
 export const LIBRARY: { meta: PieceMeta; component: AnyPiece }[] = CATALOG.map((meta) => {

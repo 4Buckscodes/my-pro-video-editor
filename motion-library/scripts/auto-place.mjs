@@ -903,6 +903,166 @@ for (let i = 0; i < W.length - 2; i++) {
   }
 }
 
+// ---------------------------------------------------------------- batch 4 detectors (engagement & explainers)
+
+const overlayPos = (t) => {
+  const fz = faceAt(t);
+  return !fz || fz.overlay_position === "top" ? "top" : fz.sticker_y - 80;
+};
+const clause = (a, max = 10) => (a < W.length ? clean(textOf(a, Math.min(sentenceEnd(a, max), a + max - 1))) : "");
+
+// search: "google / googled / search for / look up / looked up …" -> search bar typing what he searched
+for (let i = 0; i < W.length - 2; i++) {
+  const one = /^(google|googled|googling)$/.test(W[i].w);
+  const two = /^(search|searched|searching) for$|^(look|looked|looking) up$/.test(lowText(i, i + 1));
+  if (!one && !two) continue;
+  const q0 = i + (one ? 1 : 2);
+  const query = clause(q0, 8).replace(/^(it|that|this)\b\s*/i, "");
+  if (query.split(/\s+/).length < 2) continue;
+  const start = Math.max(0, W[i].s - 0.3);
+  add({
+    piece: "search-bar", priority: 3, start, at: i, overlay: true,
+    frames: framesFor("search-bar", start, W[Math.min(W.length - 1, q0 + 6)].e + 1.2), beats: [0],
+    props: { query: query.charAt(0).toLowerCase() + query.slice(1), suggestions: [], position: overlayPos(W[i].s) },
+    review: ["query (what he actually typed)", "suggestions (optional, real ones only)"],
+    trigger: textOf(i, Math.min(W.length - 1, q0 + 6)),
+  });
+  break; // one search bar per video
+}
+
+// message: "I got / received a message / an email / a notification / an alert / a DM" -> notification banner
+for (let i = 2; i < W.length; i++) {
+  if (!/^(message|messages|email|mail|notification|alert|dm|text|whatsapp)$/.test(W[i].w)) continue;
+  if (!/\b(got|get|received|receive|sent me|send me)\s+(a|an|this|the)?\s*$/.test(lowText(i - 3, i - 1))) continue;
+  const app = W[i].w === "email" || W[i].w === "mail" ? "Mail" : "Messages";
+  const start = Math.max(0, W[i].s - 0.4);
+  add({
+    piece: "notification", priority: 3, start, at: i, overlay: true,
+    frames: meta.notification.durations.medium, beats: [0],
+    props: { app, title: "", body: clause(i + 1, 9), time: "now", glyph: app[0], position: overlayPos(W[i].s) },
+    review: ["app (the real app, no brand logos)", "title (who it was from / what it said)", "body (the real message)"],
+    trigger: textOf(Math.max(0, i - 3), Math.min(W.length - 1, i + 8)),
+  });
+}
+
+// chat: "he texted me / messaged me / DM'd me / sent me a message / asked me" -> chat thread drafted from what follows
+for (let i = 0; i < W.length - 3; i++) {
+  const t2 = lowText(i, i + 3);
+  const m = t2.match(/^(texted|messaged|dmed|dm'd|whatsapped) me|^sent me a (message|text|dm)|^asked me/);
+  if (!m) continue;
+  if (!/\b(client|customer|tenant|buyer|investor|landlord|guest|friend|someone|somebody|he|she|they|lady|guy|man|woman)\b/.test(lowText(i - 5, i - 1))) continue;
+  const q0 = i + m[0].split(/\s+/).length;
+  const said = clause(q0, 14);
+  if (said.split(/\s+/).length < 3) continue;
+  const start = Math.max(0, W[i].s - 0.3);
+  add({
+    piece: "chat-thread", priority: 3, start, at: i,
+    frames: framesFor("chat-thread", start, W[Math.min(W.length - 1, q0 + 12)].e + 2),
+    beats: [14],
+    props: { title: "", messages: [{ from: "them", text: said.charAt(0).toUpperCase() + said.slice(1) }] },
+    review: ["messages (their real words, and his reply if he gives it)", "title (e.g. A CLIENT, LAST WEEK)"],
+    trigger: textOf(Math.max(0, i - 4), Math.min(W.length - 1, q0 + 12)),
+  });
+}
+
+// myth: "(most) people think / believe / say … but / actually / the truth is …", or "myth" -> myth vs fact
+for (let i = 1; i < W.length - 4; i++) {
+  const lead = /^(think|thinks|believe|believes|assume|assumes)$/.test(W[i].w) && /\b(people|everyone|everybody|most|many|they)\s*$/.test(lowText(i - 2, i - 1));
+  const word = /^(myth|misconception)$/.test(W[i].w);
+  if (!lead && !word) continue;
+  const m0 = i + 1 + (W[i + 1]?.w === "that" ? 1 : 0) + (word && /^(is|that)$/.test(W[i + 1]?.w ?? "") ? 1 : 0);
+  const myth = clause(m0, 12);
+  let f = -1;
+  for (let k = m0 + 2; k < Math.min(W.length - 2, m0 + 40) && W[k].s - W[i].s < 12; k++) {
+    const t3 = lowText(k, k + 2);
+    if (/^(but|actually|truth is|the truth|in reality|reality is|fact is|the fact)/.test(t3) && k > m0) { f = k; break; }
+  }
+  if (f < 0 || myth.split(/\s+/).length < 3) continue;
+  const skip = /^(the truth is|the fact is|in reality|reality is|truth is|fact is)/.test(lowText(f, f + 3)) ? lowText(f, f + 3).match(/^(the truth is|the fact is|in reality|reality is|truth is|fact is)/)[0].split(" ").length : 1;
+  const fact = clause(f + skip, 12).replace(/^(actually|,)\s*/i, "");
+  const fEnd = Math.min(sentenceEnd(f + skip, 12), f + skip + 11);
+  if (fact.split(/\s+/).length < 3) continue;
+  const start = Math.max(0, W[m0].s - 0.4);
+  const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+  add({
+    piece: "myth-fact", priority: 4, start, at: m0,
+    frames: framesFor("myth-fact", start, W[fEnd].e + 1.2),
+    beats: beatFrames(start, [m0, f]),
+    props: { myth: cap(myth), fact: cap(fact), mythLabel: "MYTH", factLabel: "FACT" },
+    review: ["myth (short, his words)", "fact (short, true, his words)"],
+    trigger: textOf(Math.max(0, i - 2), fEnd),
+  });
+}
+
+// checklist: "make sure you have / ask for / check for …" followed by 2+ items -> floating checklist
+for (let i = 0; i < W.length - 4; i++) {
+  const m = lowText(i, i + 3).match(/^(make sure you have|make sure you get|ask for|ask them for|check for|you need)\b/);
+  if (!m) continue;
+  const i0 = i + m[1].split(" ").length;
+  let end = i0;
+  while (end < Math.min(W.length - 1, i0 + 24) && !W[end].end) end++; // the whole sentence: items are comma-separated
+  const items = textOf(i0, end).split(/,|\band\b|\bplus\b/i).map((s) => clean(s).replace(/^(the|a|an|your)\s+/i, "")).filter((s) => s && s.split(/\s+/).length <= 5);
+  if (items.length < 2) continue;
+  const start = Math.max(0, W[i].s - 0.3);
+  // land each tick on the first word of its item
+  const at = [];
+  let k = i0;
+  for (const it of items.slice(0, 5)) {
+    const w0 = it.split(/\s+/)[0].toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+    while (k <= end && W[k].w.replace(/[^\p{L}\p{N}]/gu, "") !== w0) k++;
+    at.push(Math.min(k, end));
+  }
+  add({
+    piece: "checklist", priority: 3, start, at: i, overlay: true,
+    frames: framesFor("checklist", start, W[end].e + 1.2), beats: beatFrames(start, at),
+    props: { title: m[1].startsWith("ask") ? "ASK FOR" : "CHECK", items: items.slice(0, 5).map((text) => ({ text: text.charAt(0).toUpperCase() + text.slice(1) })), position: overlayPos(W[i].s) },
+    review: ["items (short names, mark any to avoid with ok: false)", "title"],
+    trigger: textOf(i, end),
+  });
+  i = end;
+}
+
+// chapter: 3+ numbered points ("tip one / number two / step three / mistake four") -> a chapter bar at each
+{
+  const NUM = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, "1": 1, "2": 2, "3": 3, "4": 4, "5": 5, "6": 6, "7": 7, first: 1, second: 2, third: 3, fourth: 4, fifth: 5 };
+  const marks = [];
+  for (let i = 0; i < W.length - 1; i++) {
+    const m = /^(tip|number|step|reason|rule|mistake|lesson|sign)$/.test(W[i].w) ? NUM[W[i + 1].w] : undefined;
+    if (m && (!marks.length || m === marks[marks.length - 1].n + 1)) marks.push({ i, n: m, kind: W[i].w });
+  }
+  if (marks.length >= 3 && marks[0].n === 1) {
+    for (const mk of marks) {
+      const start = Math.max(0, W[mk.i].s - 0.2);
+      add({
+        piece: "chapter-bar", priority: 2, start, at: mk.i, overlay: true,
+        frames: meta["chapter-bar"].durations.medium, beats: [0],
+        props: { index: mk.n, total: marks.length, label: clause(mk.i + 2, 5), kicker: mk.kind === "number" ? "" : mk.kind.toUpperCase() },
+        review: ["label (2–4 words naming the point)"],
+        trigger: textOf(mk.i, Math.min(W.length - 1, mk.i + 6)),
+      });
+    }
+  }
+}
+
+// layout: "floor plan / layout" near bedrooms or square metres -> floor plan (rooms must be drawn from the real plan)
+for (let i = 0; i < W.length - 1; i++) {
+  if (!(lowText(i, i + 1) === "floor plan" || W[i].w === "layout")) continue;
+  const near = lowText(i - 12, i + 14);
+  if (!/\b(bed|bedroom|bedrooms|sqm|square met(er|re)s?|rooms?|kitchen|living)\b/.test(near)) continue;
+  const beds = near.match(/\b(\d|one|two|three|four|five)[- ]bed(room)?s?\b/);
+  const sqm = near.match(/\b(\d{2,4})\s*(sqm|square met)/);
+  const start = Math.max(0, W[i].s - 0.4);
+  add({
+    piece: "floor-plan", priority: 3, start, at: i,
+    frames: meta["floor-plan"].durations.medium,
+    beats: undefined,
+    props: { title: "THE LAYOUT", area: [beds ? `${beds[1].toUpperCase()} BED` : "", sqm ? `${sqm[1]} SQM` : ""].filter(Boolean).join(" · "), cols: 10, rows: 9, rooms: [] },
+    review: ["rooms (draw them from the real floor plan or photo; never invent a layout)", "area"],
+    trigger: textOf(Math.max(0, i - 6), Math.min(W.length - 1, i + 8)),
+  });
+  break;
+}
+
 // hook: the first real sentence (≥3 words, starting in the first 3 s), broken into ≤3 lines
 let h0 = 0;
 while (h0 < W.length && W[h0].s < 3 && (W[h0].end ? 1 : sentenceEnd(h0, 10) - h0 + 1) < 3) h0 = sentenceEnd(h0, 10) + 1;

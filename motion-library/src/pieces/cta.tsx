@@ -5,7 +5,7 @@ import { definePiece, fitSize } from "../system/definePiece";
 import { beatsFor, EASE_IN_OUT, life, mix, prog, reveal } from "../system/motion";
 import { H, SAFE, SAFE_W, SafeArea } from "../system/safezone";
 import { Kicker } from "../system/Stage";
-import { alpha, useTheme } from "../system/theme";
+import { alpha, panelStyle, useTheme } from "../system/theme";
 
 // ---------------------------------------------------------------- Callout (transparent overlay)
 
@@ -45,9 +45,11 @@ const CalloutScene: React.FC<CalloutProps> = ({ text, note, position = "top", ma
           position: "relative",
           padding: "26px 48px 38px",
           borderRadius: t.radius + 8,
-          background: `linear-gradient(160deg, ${alpha(t.colors.bg2, 0.9)}, ${alpha(t.colors.bg, 0.86)})`,
-          border: `1.5px solid ${t.colors.edge}`,
-          boxShadow: "0 24px 60px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.14)",
+          ...panelStyle(t, {
+            background: `linear-gradient(160deg, ${alpha(t.colors.bg2, 0.9)}, ${alpha(t.colors.bg, 0.86)})`,
+            border: `1.5px solid ${t.colors.edge}`,
+            boxShadow: "0 24px 60px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.14)",
+          }),
           display: "flex",
           flexDirection: "column",
           alignItems: "center",

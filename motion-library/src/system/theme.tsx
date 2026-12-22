@@ -31,6 +31,8 @@ export type Theme = {
   grain: number; // 0..1 film grain strength
   vignette: number; // 0..1
   glow: number; // 0..1 accent glow strength
+  /** Set by Stage from the `glass` prop: panels are see-through and the compositor blurs the footage behind them. */
+  glass?: false | "smoky" | "morph";
 };
 
 export const THEMES = {
@@ -179,6 +181,32 @@ export const ThemeProvider: React.FC<{ theme: Theme; children: React.ReactNode }
   <Ctx.Provider value={theme}>{children}</Ctx.Provider>
 );
 export const useTheme = () => React.useContext(Ctx);
+
+/**
+ * Panel look for a card. `solid` is its normal background/shadow; in glass mode it becomes a see-through tint with a bright
+ * top rim. Shadows stay under 0.14 alpha so the compositor's blur mask (panels >= 0.36) never picks them up.
+ */
+export const panelStyle = (t: Theme, solid: React.CSSProperties): React.CSSProperties => {
+  if (!t.glass) return solid;
+  const light = t.mode === "light";
+  if (t.glass === "morph") {
+    // glassmorphism: clear white panel, bright rim + top sheen, almost no shadow (the mask keys from alpha 0.03)
+    return {
+      background: light
+        ? "linear-gradient(135deg, rgba(255,255,255,0.62) 0%, rgba(255,255,255,0.34) 55%, rgba(255,255,255,0.46) 100%)"
+        : "linear-gradient(135deg, rgba(255,255,255,0.26) 0%, rgba(255,255,255,0.09) 55%, rgba(255,255,255,0.15) 100%)",
+      border: `1.5px solid rgba(255,255,255,${light ? 0.95 : 0.6})`,
+      boxShadow: `inset 0 1.5px 0 rgba(255,255,255,${light ? 1 : 0.85}), inset 1.5px 0 0 rgba(255,255,255,0.3), inset 0 -30px 60px rgba(255,255,255,${light ? 0.12 : 0.05}), 0 10px 30px rgba(0,0,0,0.02)`,
+    };
+  }
+  return {
+    background: light
+      ? "linear-gradient(155deg, rgba(255,255,255,0.74) 0%, rgba(255,255,255,0.56) 45%, rgba(255,255,255,0.66) 100%)"
+      : `linear-gradient(155deg, rgba(150,170,205,0.44) 0%, ${alpha(t.colors.bg2, 0.46)} 38%, ${alpha(t.colors.bg, 0.52)} 100%)`,
+    border: `2px solid ${light ? "rgba(255,255,255,0.9)" : "rgba(255,255,255,0.42)"}`,
+    boxShadow: `0 24px 60px rgba(0,0,0,0.13), inset 0 2px 0 rgba(255,255,255,${light ? 0.95 : 0.5}), inset 0 -24px 48px rgba(255,255,255,${light ? 0.18 : 0.05})`,
+  };
+};
 
 /** Hex/rgb colour with a new alpha. Accepts #RRGGBB only (theme colours meant for alpha use are hex). */
 export const alpha = (hex: string, a: number) => {
